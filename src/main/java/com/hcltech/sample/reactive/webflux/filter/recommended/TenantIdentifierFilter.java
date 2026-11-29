@@ -35,12 +35,12 @@ public final class TenantIdentifierFilter implements WebFilter {
 
         return Mono.justOrEmpty(headerResolver.getValue(exchange, TENANT_ID_HEADER))
                 .switchIfEmpty(Mono.defer(() -> {
-                    log.error("Request aborted: Header {} is missing in the request headers.", TENANT_ID_HEADER);
+                    log.warn("Request aborted: Header {} is missing in the request headers.", TENANT_ID_HEADER);
                     return Mono.error(new ResponseStatusException(HttpStatus.BAD_REQUEST, "Tenant ID is required in the request headers."));
                 }))
                 .map(Long::parseLong)
                 .onErrorMap(NumberFormatException.class, ex -> {
-                    log.error("Request aborted: Header {} is not a valid long value.", TENANT_ID_HEADER);
+                    log.warn("Request aborted: Header {} is not a valid long value.", TENANT_ID_HEADER);
                     return new ResponseStatusException(HttpStatus.BAD_REQUEST, "Tenant ID must be a valid long value.");
                 })
                 .flatMap(tenantId -> {

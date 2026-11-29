@@ -11,8 +11,8 @@ current tenant). Reactor's `Context` can, because it travels with the subscripti
 ## Antipatterns covered
 
 Each antipattern lives in an `antipattern` package and has a fix in the matching `recommended`
-package. Each is reproduced by a test, except part (c) of antipattern 4. The tests named below are
-in `src/test/.../service/antipattern/`.
+package. Each is reproduced by a test, except part (c) of antipattern 4 and antipattern 5. The
+tests named below are in `src/test/.../service/antipattern/`.
 
 1. **`ThreadLocal` for request-scoped state.** The antipattern `TenantIdentifierFilter` stores the
    tenant in a `ThreadLocal`/`InheritableThreadLocal`. After a thread hop (`subscribeOn`, a pooled
@@ -34,6 +34,13 @@ in `src/test/.../service/antipattern/`.
    which in WebFlux is an event-loop thread.
    Tests: `TenantServiceImplTest#shouldCallRepositoryBeforeSubscription` for (a) and
    `TenantServiceImplTest#shouldFailSecondSubscriptionOnGetAllTenants` for (b). (c) is not tested.
+5. **Imperative synchronization in a reactive handler.** The antipattern
+   `resource.antipattern.PaymentResource` subscribes to two screening checks by hand and coordinates
+   them with a `CountDownLatch` and `AtomicReference` flags, then blocks on `latch.await(...)`. So the
+   wait runs on the caller's thread, which in WebFlux is an event-loop thread; every failure mode
+   needs its own flag and countdown; and a check that never signals lets the payment through once the
+   timeout passes.
+   Not covered by a test; see [Imperative synchronization](docs/imperative-synchronization.md).
 
 Read the test names and comments alongside the production code for the full explanation of *why*
 each antipattern is wrong - the tests double as executable documentation.
@@ -43,6 +50,8 @@ each antipattern is wrong - the tests double as executable documentation.
 - **1-3:** carry the tenant in Reactor's `Context` and read it lazily with `Mono.deferContextual(...)`,
   so it is resolved per subscription, whichever thread runs the work.
 - **4:** defer the call with `Mono.fromCallable(...)` and run it on a scheduler with `subscribeOn(...)`.
+- **5:** compose the checks with `Mono.when(...)` and chain the payment with `.then(...)`, so
+  nothing blocks and the first failing check aborts the request.
 
 The `recommended` tests show the fixes hold, for example
 `service/recommended/UserServiceImplTest#shouldNotLeakTenantAcrossReusedWorkerThread` and
