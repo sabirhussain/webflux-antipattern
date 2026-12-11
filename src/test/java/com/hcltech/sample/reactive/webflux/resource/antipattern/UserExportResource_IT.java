@@ -1,5 +1,6 @@
 package com.hcltech.sample.reactive.webflux.resource.antipattern;
 
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -21,26 +22,21 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
  *
  * It proves the export is wired end to end and tenant-scoped: the tenant named in the X-Tenant-ID
  * header gets a text/csv attachment holding only its own users, never another tenant's.
- *
- * The export is an antipattern implementation (profile "antipattern" only; there is no
- * recommended counterpart yet). It reads the tenant eagerly on the calling thread and does no
- * thread hopping, so unlike UserResource_IT no deterministic Scheduler override is needed here.
  */
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @AutoConfigureWebTestClient
-@ActiveProfiles("antipattern")
 class UserExportResource_IT {
+    private static final String EXPORT_URI = "/users/export";
 
     @Autowired
     private WebTestClient webTestClient;
 
-    @Test
-    void shouldExportOnlyRequestingTenantUsersAsCsv() {
-        String body = webTestClient.get().uri("/users/export")
-                .header("X-Tenant-ID", "1")
+    static void actAndAssertSuccessfulExport(WebTestClient webTestClient, String tenantId) {
+        String body = webTestClient.post().uri(EXPORT_URI)
+                .header("X-Tenant-ID", tenantId)
                 .exchange()
-                .expectStatus().isOk()
-                .expectHeader().contentTypeCompatibleWith(MediaType.TEXT_PLAIN_VALUE)
+                .expectStatus().isCreated()
+                .expectHeader().contentTypeCompatibleWith(MediaType.APPLICATION_JSON)
                 .expectBody(String.class)
                 .returnResult()
                 .getResponseBody();
@@ -48,25 +44,61 @@ class UserExportResource_IT {
         assertThat(body).contains("s3://dummy-bucket/users_");
     }
 
-    /*
-     * Characterization tests: the existing TenantIdentifierFilter already answers 400 for a missing
-     * or non-numeric X-Tenant-ID header on every non-excluded path, /users/export included. These
-     * two tests pin that behaviour for the export endpoint; they passed before this step.
-     */
-
-    @Test
-    void shouldAnswerBadRequestWhenTenantHeaderIsMissing() {
-        webTestClient.get().uri("/users/export")
+    static void actAndAssertBadRequestWhenTenantHeaderIsMissing(WebTestClient webTestClient) {
+        webTestClient.post().uri(EXPORT_URI)
                 .exchange()
                 .expectStatus().isBadRequest();
     }
 
-    @ParameterizedTest
-    @ValueSource(strings = {"abc", "12x", "1.5"})
-    void shouldAnswerBadRequestWhenTenantHeaderIsNotNumeric(String tenantId) {
-        webTestClient.get().uri("/users/export")
+    static void actAndAssertBadRequestWhenTenantHeaderIsNotNumeric(WebTestClient webTestClient, String tenantId) {
+        webTestClient.post().uri(EXPORT_URI)
                 .header("X-Tenant-ID", tenantId)
                 .exchange()
                 .expectStatus().isBadRequest();
+    }
+
+    interface UserExportResourceTests {
+        WebTestClient getWebTestClient();
+
+        @Test
+        default void shouldExportOnlyRequestingTenantUsersAsCsv() {
+            String tenantId = "1";
+            actAndAssertSuccessfulExport(getWebTestClient(), tenantId);
+        }
+
+        /*
+         * Characterization tests: the existing TenantIdentifierFilter already answers 400 for a missing
+         * or non-numeric X-Tenant-ID header on every non-excluded path, /users/export included. These
+         * two tests pin that behaviour for the export endpoint; they passed before this step.
+         */
+
+        @Test
+        default void shouldAnswerBadRequestWhenTenantHeaderIsMissing() {
+            actAndAssertBadRequestWhenTenantHeaderIsMissing(getWebTestClient());
+        }
+
+        @ParameterizedTest
+        @ValueSource(strings = {"abc", "12x", "1.5"})
+        default void shouldAnswerBadRequestWhenTenantHeaderIsNotNumeric(String tenantId) {
+            actAndAssertBadRequestWhenTenantHeaderIsNotNumeric(getWebTestClient(), tenantId);
+        }
+    }
+
+    @Nested
+    @ActiveProfiles("antipattern")
+    class AntipatternProfile implements UserExportResourceTests {
+        @Override
+        public WebTestClient getWebTestClient() {
+            return webTestClient;
+        }
+    }
+
+    @Nested
+    @ActiveProfiles("recommended")
+    class RecommendedProfile implements UserExportResourceTests {
+        @Override
+        public WebTestClient getWebTestClient() {
+            return webTestClient;
+        }
     }
 }

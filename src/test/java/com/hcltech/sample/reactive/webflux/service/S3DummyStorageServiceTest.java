@@ -1,5 +1,6 @@
 package com.hcltech.sample.reactive.webflux.service;
 
+import com.hcltech.sample.reactive.webflux.dto.S3File;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import reactor.test.StepVerifier;
@@ -13,7 +14,7 @@ class S3DummyStorageServiceTest {
         byte[] fileContent = new byte[]{1, 2, 3};
 
         StepVerifier.create(s3DummyStorageService.uploadFile(fileName, fileContent))
-                .expectNext("s3://dummy-bucket/" + fileName)
+                .expectNext(new S3File("s3://dummy-bucket/" + fileName, "dummy-checksum"))
                 .verifyComplete();
     }
 

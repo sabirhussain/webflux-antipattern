@@ -1,6 +1,7 @@
 package com.hcltech.sample.reactive.webflux.repository.antipattern;
 
 import com.hcltech.sample.reactive.webflux.model.User;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -28,8 +29,13 @@ class UserExportRepositoryImplTest {
         userExportRepository = new UserExportRepositoryImpl(dataSource, scheduler);
     }
 
+    @AfterEach
+    void tearDown() {
+        scheduler.dispose();
+    }
+
     @Test
-    void shouldReturnFluxOfUsersWhenUsersFound() throws Exception {
+    void shouldReturnUsersWhenFound() throws Exception {
         long tenantId = 1L;
         Connection mockConnection = Mockito.mock(Connection.class);
         PreparedStatement mockPreparedStatement = Mockito.mock(PreparedStatement.class);
@@ -53,7 +59,7 @@ class UserExportRepositoryImplTest {
     }
 
     @Test
-    void shouldReturnEmptyFluxWhenNoUsersFound() throws Exception {
+    void shouldReturnEmptyWhenNoUsersFound() throws Exception {
         long tenantId = 1L;
         Mockito.when(dataSource.getConnection()).thenReturn(Mockito.mock(Connection.class));
         Mockito.when(dataSource.getConnection().prepareStatement(Mockito.anyString())).thenReturn(Mockito.mock(PreparedStatement.class));

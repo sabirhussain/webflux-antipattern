@@ -2,8 +2,10 @@ package com.hcltech.sample.reactive.webflux.service.antipattern;
 
 import com.hcltech.sample.reactive.webflux.ctx.TenantContext;
 import com.hcltech.sample.reactive.webflux.ctx.TenantContextHolder;
+import com.hcltech.sample.reactive.webflux.dto.S3File;
 import com.hcltech.sample.reactive.webflux.exception.TenantContextMissingException;
 import com.hcltech.sample.reactive.webflux.helper.FileSystemHelper;
+import com.hcltech.sample.reactive.webflux.helper.UserExportHelper;
 import com.hcltech.sample.reactive.webflux.model.User;
 import com.hcltech.sample.reactive.webflux.repository.UserExportRepository;
 import com.hcltech.sample.reactive.webflux.service.S3DummyStorageService;
@@ -22,6 +24,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.mockito.Mock;
+import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -73,7 +76,7 @@ class UserExportServiceImplTest {
     private UserExportRepository userExportRepository;
     @Mock
     private S3DummyStorageService storageService;
-    @Mock
+    @Spy
     private FileSystemHelper fileSystemHelper;
     @Captor
     private ArgumentCaptor<Long> tenantIdCaptor;
@@ -103,7 +106,8 @@ class UserExportServiceImplTest {
             return thread;
         });
         scheduler = Schedulers.fromExecutorService(workerExecutor);
-        userExportService = new UserExportServiceImpl(userExportRepository, storageService, fileSystemHelper, scheduler);
+        UserExportHelper exportHelper = spy(UserExportHelper.class);
+        userExportService = new UserExportServiceImpl(userExportRepository, storageService, fileSystemHelper, exportHelper, scheduler);
     }
 
     @AfterEach
@@ -317,12 +321,12 @@ class UserExportServiceImplTest {
             when(userExportRepository.findAllByTenantId(anyLong())).thenReturn(Flux.empty());
 
             // no context yet: assembling the Mono must neither fail nor touch any collaborator
-            Mono<String> export = userExportService.exportUsersAsCsv(FILE_NAME);
+            Mono<S3File> export = userExportService.exportUsersAsCsv(FILE_NAME);
             verifyNoInteractions(userExportRepository, fileSystemHelper, storageService);
 
             TenantContextHolder.setContext(new TenantContext(5L), true);
             StepVerifier.create(export)
-                    .expectNext(S3_PREFIX + FILE_NAME)
+                    .expectNext(new S3File(S3_PREFIX + FILE_NAME, S3_FILE_CHECKSUM))
                     .expectComplete()
                     .verify(TIMEOUT);
 
@@ -420,7 +424,7 @@ class UserExportServiceImplTest {
         @MethodSource("unopenableTemporaryFiles")
         void shouldFailBeforeQueryingRepositoryWhenTemporaryFileCannotBeOpened(String description,
                                                                                Function<Path, Path> unopenablePath) {
-            when(fileSystemHelper.getTemporaryFilePath(anyString())).thenReturn(Mono.just(unopenablePath.apply(tempDir)));
+            doReturn(Mono.just(unopenablePath.apply(tempDir))).when(fileSystemHelper).getTemporaryFilePath(anyString());
             PublisherProbe<byte[]> readProbe = stubs.arrangeFileReadTracker();
             TenantContextHolder.setContext(new TenantContext(TENANT_ID), true);
 
@@ -480,7 +484,7 @@ class UserExportServiceImplTest {
         @Test
         void shouldFailAndSkipUploadWhenGeneratedFileCannotBeRead() {
             when(fileSystemHelper.getTemporaryFilePath(anyString())).thenReturn(Mono.just(tempDir.resolve(FILE_NAME)));
-            when(fileSystemHelper.readFileBytes(any(Path.class))).thenReturn(Mono.error(new IOException("read failed")));
+            doReturn(Mono.error(new IOException("read failed"))).when(fileSystemHelper).readFileBytes(any(Path.class));
             when(userExportRepository.findAllByTenantId(anyLong())).thenReturn(Flux.empty());
             TenantContextHolder.setContext(new TenantContext(TENANT_ID), true);
 
@@ -492,7 +496,6 @@ class UserExportServiceImplTest {
         @Test
         void shouldFailWhenUploadFails() {
             when(fileSystemHelper.getTemporaryFilePath(anyString())).thenReturn(Mono.just(tempDir.resolve(FILE_NAME)));
-            when(fileSystemHelper.readFileBytes(any(Path.class))).thenCallRealMethod();
             when(storageService.uploadFile(anyString(), any(byte[].class)))
                     .thenReturn(Mono.error(new IllegalStateException("S3 unavailable")));
             when(userExportRepository.findAllByTenantId(anyLong())).thenReturn(Flux.empty());
@@ -507,8 +510,7 @@ class UserExportServiceImplTest {
 
         @Test
         void shouldCompleteEmptyWhenUploadEmitsNothing() {
-            when(fileSystemHelper.getTemporaryFilePath(anyString())).thenReturn(Mono.just(tempDir.resolve(FILE_NAME)));
-            when(fileSystemHelper.readFileBytes(any(Path.class))).thenCallRealMethod();
+            doReturn(Mono.just(tempDir.resolve(FILE_NAME))).when(fileSystemHelper).getTemporaryFilePath(anyString());
             when(storageService.uploadFile(anyString(), any(byte[].class))).thenReturn(Mono.empty());
             when(userExportRepository.findAllByTenantId(anyLong())).thenReturn(Flux.empty());
             TenantContextHolder.setContext(new TenantContext(TENANT_ID), true);
@@ -530,6 +532,7 @@ class UserExportServiceImplTest {
         static final String WORKER_THREAD_NAME = "user-export-test-worker";
         static final String FILE_NAME = "users.csv";
         static final String S3_PREFIX = "s3://dummy-bucket/";
+        static final String S3_FILE_CHECKSUM = "dummy-checksum";
         static final String HEADER = "id,tenantId,username,email,createdAt,updatedAt";
         static final String LS = System.lineSeparator();
         // mirrors the private BUFFER_SIZE of UserExportServiceImpl
@@ -545,12 +548,10 @@ class UserExportServiceImplTest {
     @NoArgsConstructor(access = AccessLevel.PRIVATE)
     final class Stubs {
         void arrangeTemporaryFilesAndUpload() {
-            when(fileSystemHelper.getTemporaryFilePath(anyString())).thenAnswer(invocation ->
-                    Mono.just(tempDir.resolve(invocation.<String>getArgument(0))));
+            doAnswer(invocation -> Mono.just(tempDir.resolve(invocation.<String>getArgument(0))))
+                    .when(fileSystemHelper).getTemporaryFilePath(anyString());
             when(storageService.uploadFile(anyString(), any(byte[].class))).thenAnswer(invocation ->
-                    Mono.just(S3_PREFIX + invocation.<String>getArgument(0)));
-
-            when(fileSystemHelper.readFileBytes(any(Path.class))).thenCallRealMethod();
+                    Mono.just(new S3File(S3_PREFIX + invocation.<String>getArgument(0), S3_FILE_CHECKSUM)));
         }
 
         /**
@@ -559,7 +560,7 @@ class UserExportServiceImplTest {
          */
         PublisherProbe<byte[]> arrangeFileReadTracker() {
             PublisherProbe<byte[]> readProbe = PublisherProbe.of(Mono.just(new byte[0]));
-            when(fileSystemHelper.readFileBytes(any(Path.class))).thenReturn(readProbe.mono());
+            doReturn(readProbe.mono()).when(fileSystemHelper).readFileBytes(any(Path.class));
             return readProbe;
         }
     }
@@ -605,7 +606,7 @@ class UserExportServiceImplTest {
     final class Verifiers {
         void verifyExportSucceeds(String targetFileName) {
             StepVerifier.create(userExportService.exportUsersAsCsv(targetFileName))
-                    .expectNext(S3_PREFIX + targetFileName)
+                    .expectNext(new S3File(S3_PREFIX + targetFileName, S3_FILE_CHECKSUM))
                     .expectComplete()
                     .verify(TIMEOUT);
         }
