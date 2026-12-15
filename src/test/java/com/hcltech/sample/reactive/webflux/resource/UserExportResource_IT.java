@@ -1,4 +1,4 @@
-package com.hcltech.sample.reactive.webflux.resource.antipattern;
+package com.hcltech.sample.reactive.webflux.resource;
 
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;

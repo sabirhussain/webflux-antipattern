@@ -2,6 +2,7 @@ package com.hcltech.sample.reactive.webflux.repository.antipattern;
 
 import com.hcltech.sample.reactive.webflux.model.User;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -15,7 +16,12 @@ import reactor.test.StepVerifier;
 
 import javax.sql.DataSource;
 import java.sql.*;
+import java.time.Duration;
 import java.time.Instant;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.IntStream;
+import java.util.stream.LongStream;
+import java.util.stream.Stream;
 
 @ExtendWith(MockitoExtension.class)
 class UserExportRepositoryImplTest {
@@ -44,13 +50,7 @@ class UserExportRepositoryImplTest {
         Mockito.when(dataSource.getConnection()).thenReturn(mockConnection);
         Mockito.when(mockConnection.prepareStatement(Mockito.anyString())).thenReturn(mockPreparedStatement);
         Mockito.when(mockPreparedStatement.executeQuery()).thenReturn(mockResultSet);
-        Mockito.when(mockResultSet.next()).thenReturn(true, true, false); // Simulate two users found
-        Mockito.when(mockResultSet.getLong("id")).thenReturn(1L, 2L);
-        Mockito.when(mockResultSet.getLong("tenant_id")).thenReturn(tenantId, tenantId);
-        Mockito.when(mockResultSet.getString("username")).thenReturn("user1", "user2");
-        Mockito.when(mockResultSet.getString("email")).thenReturn("user1@example.com", "user2@example.com");
-        Mockito.when(mockResultSet.getTimestamp("created_at")).thenReturn(Timestamp.from(Instant.now()));
-        Mockito.when(mockResultSet.getTimestamp("updated_at")).thenReturn(Timestamp.from(Instant.now()));
+        arrangeResultSetStubs(mockResultSet, tenantId, 2); // Simulate 2 users found
 
         Flux<User> users = userExportRepository.findAllByTenantId(tenantId);
         StepVerifier.create(users)
@@ -70,6 +70,30 @@ class UserExportRepositoryImplTest {
         StepVerifier.create(users)
                 .expectNextCount(0)
                 .verifyComplete();
+    }
+
+    @Test
+    void shouldOverFetchUsers() throws Exception {
+        long tenantId = 1L;
+        AtomicInteger fetchCounter = new AtomicInteger(0);
+        Connection mockConnection = Mockito.mock(Connection.class);
+        PreparedStatement mockPreparedStatement = Mockito.mock(PreparedStatement.class);
+        ResultSet mockResultSet = Mockito.mock(ResultSet.class);
+
+        Mockito.when(dataSource.getConnection()).thenReturn(mockConnection);
+        Mockito.when(mockConnection.prepareStatement(Mockito.anyString())).thenReturn(mockPreparedStatement);
+        Mockito.when(mockPreparedStatement.executeQuery()).thenReturn(mockResultSet);
+        arrangeResultSetStubs(mockResultSet, tenantId, 10, fetchCounter); // Simulate 10 users found
+
+        Flux<User> users = userExportRepository.findAllByTenantId(tenantId);
+        StepVerifier.create(users, 2)
+                .expectNextCount(2)
+                .thenRequest(5)
+                .expectNextCount(5)
+                .thenAwait(Duration.ofMillis(500))
+                .thenCancel()
+                .verify();
+        Assertions.assertTrue(fetchCounter.get() > 7, "Should fetch more users than requested due to awaiting");
     }
 
     @Test
@@ -101,5 +125,22 @@ class UserExportRepositoryImplTest {
 
         StepVerifier.create(users).expectNextCount(0)
                 .verifyComplete();
+    }
+
+    void arrangeResultSetStubs(ResultSet rs, long tenantId, int numberOfUsers) throws Exception {
+        arrangeResultSetStubs(rs, tenantId, numberOfUsers, null);
+    }
+
+    void arrangeResultSetStubs(ResultSet rs, long tenantId, int numberOfUsers, AtomicInteger fetchCounter) throws Exception {
+        Mockito.when(rs.next()).thenReturn(true, Stream.concat(IntStream.range(1, numberOfUsers).mapToObj(i -> true), Stream.of(false)).toArray(Boolean[]::new));
+        Mockito.when(rs.getLong("id")).thenReturn(1L, LongStream.range(2, numberOfUsers + 1).mapToObj(i -> i).toArray(Long[]::new));
+        Mockito.when(rs.getLong("tenant_id")).thenAnswer(invocation -> {
+            if (fetchCounter != null) fetchCounter.incrementAndGet();
+            return tenantId;
+        });
+        Mockito.when(rs.getString("username")).thenReturn("user1", IntStream.range(2, numberOfUsers + 1).mapToObj(i -> "user" + i).toArray(String[]::new));
+        Mockito.when(rs.getString("email")).thenReturn("user1@example.com", IntStream.range(2, numberOfUsers + 1).mapToObj(i -> "user" + i + "@example.com").toArray(String[]::new));
+        Mockito.when(rs.getTimestamp("created_at")).thenReturn(Timestamp.from(Instant.now()));
+        Mockito.when(rs.getTimestamp("updated_at")).thenReturn(Timestamp.from(Instant.now()));
     }
 }

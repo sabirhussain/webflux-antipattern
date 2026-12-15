@@ -17,6 +17,7 @@ import reactor.test.StepVerifier;
 
 import javax.sql.DataSource;
 import java.sql.*;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.IntStream;
@@ -92,6 +93,7 @@ class UserExportRepositoryImplTest {
                 .expectNextCount(2)
                 .thenRequest(5)
                 .expectNextCount(5)
+                .thenAwait(Duration.ofMillis(500))
                 .thenCancel()
                 .verify();
         Assertions.assertEquals(7, fetchCounter.get(), "Should not fetch more users than requested");
