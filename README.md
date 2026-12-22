@@ -47,8 +47,7 @@ tests named below are in `src/test/.../{service,repository}/antipattern/`.
    consumer has asked for. The default overflow strategy parks the surplus in an unbounded queue, so memory
    follows the size of the result, not a limit you chose. The demo data is too small to hurt over HTTP; see
    [Backpressure](docs/backpressure.md).
-   Test: [
-   `UserExportRepositoryImplTest#shouldOverFetchUsers`](src/test/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImplTest.java)
+   Test: [`UserExportRepositoryImplTest#shouldOverFetchUsers`](src/test/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImplTest.java)
 
 Read the test names and comments alongside the production code for the full explanation of *why*
 each antipattern is wrong - the tests double as executable documentation.
@@ -80,7 +79,9 @@ Requests need an `X-Tenant-ID` header holding a numeric tenant id, for example
 `curl -H 'X-Tenant-ID: 1' localhost:8080/users`. Paths in `TenantIdentifierExclusionPolicy` do not:
 `/tenants`, `/actuator/health`, `/v3/api-docs`, and Swagger UI at `/swagger-ui.html`. A missing, blank
 or non-numeric header gets `400 Bad Request`; `GET /users/{id}` gets `404 Not Found` if the tenant has
-no such user.
+no such user. `POST /users/export` gets `404 Not Found` under the `recommended` profile if the tenant has
+no users; the `antipattern` profile uploads a header-only CSV and answers `201`. See
+[Backpressure](docs/backpressure.md).
 
 ## Demonstrate antipattern command
 

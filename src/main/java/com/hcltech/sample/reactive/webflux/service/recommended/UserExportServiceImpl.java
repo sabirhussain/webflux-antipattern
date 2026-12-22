@@ -106,7 +106,7 @@ public class UserExportServiceImpl implements UserExportService {
         try {
             fileSystemHelper.writeLine(channel, buffer, userExportHelper.toCsv(user));
 
-            if (index % FLUSH_INTERVAL == 0) {
+            if ((index + 1) % FLUSH_INTERVAL == 0) {
                 fileSystemHelper.flushBuffer(channel, buffer);
                 channel.force(false);
             }

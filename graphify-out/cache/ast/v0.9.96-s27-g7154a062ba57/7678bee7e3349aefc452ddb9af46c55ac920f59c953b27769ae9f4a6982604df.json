@@ -1,0 +1,481 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_java",
+      "label": "FileSystemHelper.java",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper",
+      "label": "FileSystemHelper",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L16",
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "component",
+      "label": "Component",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java"
+    },
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_gettemporaryfilepath",
+      "label": ".getTemporaryFilePath()",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L21",
+      "_java_ret": "Mono",
+      "_callable": true
+    },
+    {
+      "id": "mono",
+      "label": "Mono",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java"
+    },
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_writeline",
+      "label": ".writeLine()",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L29",
+      "_callable": true
+    },
+    {
+      "id": "filechannel",
+      "label": "FileChannel",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java"
+    },
+    {
+      "id": "bytebuffer",
+      "label": "ByteBuffer",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java"
+    },
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_flushbuffer",
+      "label": ".flushBuffer()",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L44",
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_java",
+      "target": "nonnull",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_java",
+      "target": "stringutils",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_java",
+      "target": "value",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_java",
+      "target": "component",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_java",
+      "target": "mono",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_java",
+      "target": "ioexception",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_java",
+      "target": "bytebuffer",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_java",
+      "target": "filechannel",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_java",
+      "target": "standardcharsets",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_java",
+      "target": "files",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_java",
+      "target": "path",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_java",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper",
+      "target": "component",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_gettemporaryfilepath",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_gettemporaryfilepath",
+      "target": "mono",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_writeline",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_writeline",
+      "target": "filechannel",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_writeline",
+      "target": "bytebuffer",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_flushbuffer",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L44",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_flushbuffer",
+      "target": "filechannel",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L44",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_flushbuffer",
+      "target": "bytebuffer",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L44",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_writeline",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_flushbuffer",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L39",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_gettemporaryfilepath",
+      "callee": "fromCallable",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L22",
+      "receiver": "Mono",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_gettemporaryfilepath",
+      "callee": "normalize",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L23",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "resolve",
+        [
+          "call",
+          "of",
+          [
+            "type",
+            "Path"
+          ]
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_gettemporaryfilepath",
+      "callee": "resolve",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L23",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "of",
+        [
+          "type",
+          "Path"
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_gettemporaryfilepath",
+      "callee": "of",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L23",
+      "receiver": "Path",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_gettemporaryfilepath",
+      "callee": "createDirectories",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L24",
+      "receiver": "Files",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_gettemporaryfilepath",
+      "callee": "getParent",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L24",
+      "receiver": "tempFilePath",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_writeline",
+      "callee": "getBytes",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L30",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_writeline",
+      "callee": "concat",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L30",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_writeline",
+      "callee": "concat",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L30",
+      "receiver": "line",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_writeline",
+      "callee": "min",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L34",
+      "receiver": "Math",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_writeline",
+      "callee": "remaining",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L34",
+      "receiver": "buffer",
+      "lang": "java",
+      "receiver_type": "ByteBuffer"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_writeline",
+      "callee": "put",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L35",
+      "receiver": "buffer",
+      "lang": "java",
+      "receiver_type": "ByteBuffer"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_writeline",
+      "callee": "remaining",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L38",
+      "receiver": "buffer",
+      "lang": "java",
+      "receiver_type": "ByteBuffer"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_flushbuffer",
+      "callee": "flip",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L45",
+      "receiver": "buffer",
+      "lang": "java",
+      "receiver_type": "ByteBuffer"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_flushbuffer",
+      "callee": "hasRemaining",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L47",
+      "receiver": "buffer",
+      "lang": "java",
+      "receiver_type": "ByteBuffer"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_flushbuffer",
+      "callee": "write",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L48",
+      "receiver": "channel",
+      "lang": "java",
+      "receiver_type": "FileChannel"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_helper_filesystemhelper_filesystemhelper_flushbuffer",
+      "callee": "clear",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java",
+      "source_location": "L51",
+      "receiver": "buffer",
+      "lang": "java",
+      "receiver_type": "ByteBuffer"
+    }
+  ]
+}

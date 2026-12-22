@@ -26,14 +26,20 @@ Shared classes:
   excluded, so it works without the header; `/users` and `POST /users/export` need it. `UserResource`
   answers `404 Not Found` when the tenant has no such user. `UserExportResource` is the one controller
   shared by both profiles: it answers `201 Created` with the upload's `Location`, and the profile picks
-  the service behind it.
+  the service behind it. For a tenant with no users, `recommended` answers `404 Not Found` and
+  `antipattern` uploads a header-only CSV and answers `201`.
 - `service.UserExportService` and `repository.UserExportRepository` - the contracts of the export:
   `exportUsersAsCsv(fileName)` returns the `dto.S3File` of the upload, `findAllByTenantId(tenantId)` returns
-  the rows as a `Flux<User>`. `service.S3DummyStorageService` is a stub (500 ms, then an
-  `s3://dummy-bucket/...` URL); `helper.FileSystemHelper` and `helper.UserExportHelper` write the CSV file
-  and escape its fields. Only the recommended variants wrap failures, in `exception.RepositoryException`
-  (opening the cursor or mapping a row) and `exception.DataExportException` (writing the file). See
-  [Backpressure](backpressure.md).
+  the rows as a `Flux<User>`. `service.S3DummyStorageService` is a stub that takes the temp file's `Path`
+  (500 ms, then an `s3://dummy-bucket/...` URL); `helper.FileSystemHelper` writes the CSV file as
+  CRLF-terminated records, splitting a record that is larger than the write buffer across flushes, and
+  `helper.UserExportHelper` escapes its fields (RFC 4180) and prefixes a `'` to a field that starts with
+  `=`, `+`, `-`, `@`, tab or CR, so a spreadsheet does not read it as a formula. Only the recommended
+  variants wrap failures, in `exception.RepositoryException` (opening the cursor or mapping a row) and
+  `exception.DataExportException` (writing the file). See [Backpressure](backpressure.md).
+- `exception.EntityNotFoundException` - thrown only by the recommended `UserExportServiceImpl`, when the
+  tenant has no users. `exception.handler.EntityNotFoundExceptionHandler`, a global `@RestControllerAdvice`
+  that is not profile-gated, turns it into a `404` problem detail titled `Entity Not Found`.
 - `service.PaymentScreeningService` - the contract of the two payment checks, `isFraudulent(cardNumber)`
   and `isSanctioned(customerId)`, each a `Mono<Boolean>`. Both `PaymentScreeningServiceImpl` variants are
   stubs: each call takes 1s (`Mono.delay`), an even card number counts as fraudulent and a customer id

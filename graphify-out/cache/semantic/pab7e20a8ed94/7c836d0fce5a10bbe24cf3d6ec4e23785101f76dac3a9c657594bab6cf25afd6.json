@@ -1,0 +1,577 @@
+{
+  "nodes": [
+    {
+      "id": "docs_package_layout",
+      "label": "Package layout (doc)",
+      "file_type": "document",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_package_layout_mirrored_package_pairs",
+      "label": "Mirrored antipattern/recommended package pairs",
+      "file_type": "concept",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_package_layout_antipattern_annotation",
+      "label": "@AntiPattern profile annotation",
+      "file_type": "code",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_package_layout_recommended_annotation",
+      "label": "@Recommended profile annotation",
+      "file_type": "code",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_package_layout_threadlocal_propagation_annotation",
+      "label": "@ThreadLocalPropagation profile annotation",
+      "file_type": "code",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_package_layout_tenant_identifier_filter_recommended",
+      "label": "TenantIdentifierFilter (recommended)",
+      "file_type": "code",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_package_layout_user_service_impl_recommended",
+      "label": "UserServiceImpl (recommended)",
+      "file_type": "code",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_package_layout_tenant_service_impl_recommended",
+      "label": "TenantServiceImpl (recommended)",
+      "file_type": "code",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_package_layout_tenant_identifier_exclusion_policy",
+      "label": "TenantIdentifierExclusionPolicy",
+      "file_type": "code",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_package_layout_header_resolver",
+      "label": "HeaderResolver",
+      "file_type": "code",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_package_layout_tenant_context",
+      "label": "TenantContext (value object)",
+      "file_type": "code",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_package_layout_tenant_context_holder",
+      "label": "TenantContextHolder (ThreadLocal holder)",
+      "file_type": "code",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_package_layout_user_resource",
+      "label": "UserResource",
+      "file_type": "code",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_package_layout_tenant_resource",
+      "label": "TenantResource",
+      "file_type": "code",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_package_layout_user_export_service",
+      "label": "UserExportService (contract)",
+      "file_type": "code",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_package_layout_user_export_repository",
+      "label": "UserExportRepository (contract)",
+      "file_type": "code",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_package_layout_repository_exception",
+      "label": "RepositoryException",
+      "file_type": "code",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_package_layout_data_export_exception",
+      "label": "DataExportException",
+      "file_type": "code",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_package_layout_scheduler_config",
+      "label": "SchedulerConfig (bounded-elastic scheduler beans)",
+      "file_type": "code",
+      "rationale": "Declares userServiceScheduler, tenantServiceScheduler and userExportServiceScheduler as owned bounded-elastic pools (10 threads, 1,000 queued tasks), disposed with the context and injected rather than hard-coded so tests can substitute their own scheduler.",
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "docs_package_layout",
+      "target": "docs_backpressure",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout",
+      "target": "docs_imperative_synchronization",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout",
+      "target": "docs_api_docs",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout",
+      "target": "docs_context_propagation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout",
+      "target": "docs_api_docs_openapi_config",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout",
+      "target": "docs_backpressure_entity_not_found_exception_handler",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout",
+      "target": "docs_imperative_synchronization_payment_exception_handler",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout_mirrored_package_pairs",
+      "target": "docs_package_layout_antipattern_annotation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout_mirrored_package_pairs",
+      "target": "docs_package_layout_recommended_annotation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout_antipattern_annotation",
+      "target": "readme_spring_profiles",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout_recommended_annotation",
+      "target": "readme_spring_profiles",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout_threadlocal_propagation_annotation",
+      "target": "docs_context_propagation_reactor_hooks_config",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout_threadlocal_propagation_annotation",
+      "target": "docs_context_propagation_context_propagation_config",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_tenant_identifier_filter",
+      "target": "docs_package_layout_tenant_context_holder",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout_tenant_identifier_filter_recommended",
+      "target": "readme_reactor_context",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_tenant_identifier_filter",
+      "target": "docs_package_layout_header_resolver",
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout_tenant_identifier_filter_recommended",
+      "target": "docs_package_layout_header_resolver",
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_tenant_identifier_filter",
+      "target": "docs_package_layout_tenant_identifier_exclusion_policy",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout_tenant_identifier_filter_recommended",
+      "target": "docs_package_layout_tenant_identifier_exclusion_policy",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_tenant_identifier_filter",
+      "target": "readme_x_tenant_id_header",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout_tenant_identifier_filter_recommended",
+      "target": "readme_x_tenant_id_header",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout_tenant_context",
+      "target": "readme_reactor_context",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout_tenant_context_holder",
+      "target": "readme_threadlocal_antipattern",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_user_service_impl",
+      "target": "docs_package_layout_tenant_context_holder",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout_user_service_impl_recommended",
+      "target": "readme_reactor_context",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout_tenant_service_impl_recommended",
+      "target": "readme_mono_fromcallable",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_user_service_impl",
+      "target": "docs_package_layout_scheduler_config",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout_user_service_impl_recommended",
+      "target": "docs_package_layout_scheduler_config",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout_tenant_service_impl_recommended",
+      "target": "docs_package_layout_scheduler_config",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_package_layout_tenant_resource",
+      "target": "docs_package_layout_tenant_identifier_exclusion_policy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_resource",
+      "target": "docs_package_layout_user_export_service",
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_antipattern",
+      "target": "docs_package_layout_user_export_service",
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_recommended",
+      "target": "docs_package_layout_user_export_service",
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_repository_recommended",
+      "target": "docs_package_layout_repository_exception",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_recommended",
+      "target": "docs_package_layout_data_export_exception",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_recommended",
+      "target": "docs_backpressure_user_export_resource",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/package-layout.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

@@ -1,0 +1,656 @@
+{
+  "nodes": [
+    {
+      "id": "readme",
+      "label": "README (webflux-antipattern)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_threadlocal_antipattern",
+      "label": "Antipattern 1: ThreadLocal for request-scoped state",
+      "file_type": "rationale",
+      "rationale": "WebFlux work hops threads (subscribeOn, pooled schedulers, event-loop workers), so a plain ThreadLocal value is gone after a hop and the service finds no tenant. Fix: carry the tenant in Reactor's Context and read it lazily with Mono.deferContextual.",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_stale_pooled_thread_antipattern",
+      "label": "Antipattern 2: Stale data from a reused pooled thread",
+      "file_type": "rationale",
+      "rationale": "An InheritableThreadLocal is copied to a worker thread once, when the thread is created, so a pooled worker that inherited tenant A keeps serving tenant A's data after the request moved to tenant B: wrong tenant's data, not an error.",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_eager_evaluation_antipattern",
+      "label": "Antipattern 3: Eager evaluation of per-subscription state",
+      "file_type": "rationale",
+      "rationale": "UserServiceImpl.getUser(long) reads the tenant when the method is called, not when the Mono is subscribed to; if the context changes in between, the stale tenant is used.",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_blocking_eager_flux_antipattern",
+      "label": "Antipattern 4: Blocking, eager, single-use Flux",
+      "file_type": "rationale",
+      "rationale": "TenantServiceImpl.getAllTenants() calls blocking findAll() and wraps it in Flux.fromStream: the query runs at call time not subscription, a Stream can be consumed only once so a second subscription throws IllegalStateException, and the blocking call runs on the caller's (event-loop) thread.",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_imperative_synchronization_antipattern",
+      "label": "Antipattern 5: Imperative synchronization in a reactive handler",
+      "file_type": "rationale",
+      "rationale": "PaymentResource subscribes to two screening checks by hand and coordinates them with a CountDownLatch and AtomicReference flags, blocking on latch.await; the wait runs on an event-loop thread, every failure mode needs its own flag, and a silent check lets the payment through after the timeout.",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_no_backpressure_antipattern",
+      "label": "Antipattern 6: Ignoring demand (no backpressure)",
+      "file_type": "rationale",
+      "rationale": "UserExportRepositoryImpl feeds POST /users/export with Flux.create and reads the whole ResultSet however few rows the consumer asked for; the default overflow strategy parks the surplus in an unbounded queue so memory follows result size, not a chosen limit.",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_reactor_context",
+      "label": "Reactor Context",
+      "file_type": "rationale",
+      "rationale": "Reactor's Context travels with the subscription instead of the thread, so it can carry request-scoped data such as the current tenant across thread hops where a ThreadLocal cannot.",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_mono_defercontextual",
+      "label": "Mono.deferContextual",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_mono_fromcallable",
+      "label": "Mono.fromCallable with subscribeOn",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_spring_profiles",
+      "label": "Spring profiles antipattern and recommended",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_x_tenant_id_header",
+      "label": "X-Tenant-ID header",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_tenant_identifier_filter",
+      "label": "TenantIdentifierFilter (antipattern)",
+      "file_type": "code",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_user_service_impl",
+      "label": "UserServiceImpl (antipattern)",
+      "file_type": "code",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_tenant_service_impl",
+      "label": "TenantServiceImpl (antipattern)",
+      "file_type": "code",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_tenant_context_missing_exception",
+      "label": "TenantContextMissingException",
+      "file_type": "code",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_test_shouldreturnerrorevenwhentenantcontextissetoncallingthread",
+      "label": "UserServiceImplTest#shouldReturnErrorEvenWhenTenantContextIsSetOnCallingThread",
+      "file_type": "code",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_test_shouldreturnstaletenantidwhenpooledworkerthreadisreusedacrossrequests",
+      "label": "UserServiceImplTest#shouldReturnStaleTenantIdWhenPooledWorkerThreadIsReusedAcrossRequests",
+      "file_type": "code",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_test_shouldresolvetenantideagerlyatcalltimenotatsubscriptiontime",
+      "label": "UserServiceImplTest#shouldResolveTenantIdEagerlyAtCallTimeNotAtSubscriptionTime",
+      "file_type": "code",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_test_shouldcallrepositorybeforesubscription",
+      "label": "TenantServiceImplTest#shouldCallRepositoryBeforeSubscription",
+      "file_type": "code",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_test_shouldfailsecondsubscriptionongetalltenants",
+      "label": "TenantServiceImplTest#shouldFailSecondSubscriptionOnGetAllTenants",
+      "file_type": "code",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_test_shouldnotleaktenantacrossreusedworkerthread",
+      "label": "recommended UserServiceImplTest#shouldNotLeakTenantAcrossReusedWorkerThread",
+      "file_type": "code",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_test_shouldnotcallrepositoryifnotsubscribed",
+      "label": "recommended TenantServiceImplTest#shouldNotCallRepositoryIfNotSubscribed",
+      "file_type": "code",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_userresource_it",
+      "label": "UserResource_IT",
+      "file_type": "code",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_deterministic_scheduler_test_config",
+      "label": "DeterministicSchedulerTestConfig",
+      "file_type": "code",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "readme",
+      "target": "docs_package_layout",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme",
+      "target": "docs_api_docs",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme",
+      "target": "docs_backpressure",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme",
+      "target": "docs_context_propagation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme",
+      "target": "docs_imperative_synchronization",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_threadlocal_antipattern",
+      "target": "readme_tenant_identifier_filter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_threadlocal_antipattern",
+      "target": "readme_tenant_context_missing_exception",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_stale_pooled_thread_antipattern",
+      "target": "readme_user_service_impl",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_stale_pooled_thread_antipattern",
+      "target": "docs_package_layout_scheduler_config",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_eager_evaluation_antipattern",
+      "target": "readme_user_service_impl",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_blocking_eager_flux_antipattern",
+      "target": "readme_tenant_service_impl",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_imperative_synchronization_antipattern",
+      "target": "docs_imperative_synchronization_payment_resource_antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_no_backpressure_antipattern",
+      "target": "docs_backpressure_user_export_repository_antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_reactor_context",
+      "target": "readme_threadlocal_antipattern",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_reactor_context",
+      "target": "readme_stale_pooled_thread_antipattern",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_mono_defercontextual",
+      "target": "readme_eager_evaluation_antipattern",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_mono_defercontextual",
+      "target": "readme_reactor_context",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_mono_fromcallable",
+      "target": "readme_blocking_eager_flux_antipattern",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_mono_when",
+      "target": "readme_imperative_synchronization_antipattern",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_flux_generate",
+      "target": "readme_no_backpressure_antipattern",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_flux_usingwhen",
+      "target": "readme_no_backpressure_antipattern",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_limitrate",
+      "target": "readme_no_backpressure_antipattern",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_concatmap",
+      "target": "readme_no_backpressure_antipattern",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_test_shouldreturnerrorevenwhentenantcontextissetoncallingthread",
+      "target": "readme_threadlocal_antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_test_shouldreturnstaletenantidwhenpooledworkerthreadisreusedacrossrequests",
+      "target": "readme_stale_pooled_thread_antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_test_shouldresolvetenantideagerlyatcalltimenotatsubscriptiontime",
+      "target": "readme_eager_evaluation_antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_test_shouldcallrepositorybeforesubscription",
+      "target": "readme_blocking_eager_flux_antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_test_shouldfailsecondsubscriptionongetalltenants",
+      "target": "readme_blocking_eager_flux_antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_test_shouldnotleaktenantacrossreusedworkerthread",
+      "target": "readme_stale_pooled_thread_antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_test_shouldnotcallrepositoryifnotsubscribed",
+      "target": "readme_blocking_eager_flux_antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_test_shouldoverfetchusers",
+      "target": "readme_no_backpressure_antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_userresource_it",
+      "target": "readme_deterministic_scheduler_test_config",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_userresource_it",
+      "target": "readme_spring_profiles",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_x_tenant_id_header",
+      "target": "docs_package_layout_tenant_identifier_exclusion_policy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_blocking_eager_flux_antipattern",
+      "target": "docs_imperative_synchronization_countdownlatch_blocking",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "six_webflux_antipattern_fix_pairs",
+      "label": "Six WebFlux antipatterns each paired with a recommended fix",
+      "nodes": [
+        "readme_threadlocal_antipattern",
+        "readme_stale_pooled_thread_antipattern",
+        "readme_eager_evaluation_antipattern",
+        "readme_blocking_eager_flux_antipattern",
+        "readme_imperative_synchronization_antipattern",
+        "readme_no_backpressure_antipattern"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md"
+    }
+  ]
+}

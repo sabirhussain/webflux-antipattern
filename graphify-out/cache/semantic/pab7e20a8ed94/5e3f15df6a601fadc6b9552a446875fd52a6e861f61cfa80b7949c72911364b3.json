@@ -1,0 +1,203 @@
+{
+  "nodes": [
+    {
+      "id": "docs_context_propagation",
+      "label": "Configuring Thread Local Context Propagation (doc)",
+      "file_type": "document",
+      "source_file": "docs/context-propagation.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_context_propagation_micrometer_context_propagation",
+      "label": "micrometer-context-propagation",
+      "file_type": "concept",
+      "rationale": "Lets registered ThreadLocal values be captured and restored across reactive execution boundaries, so ThreadLocal-based libraries (logging MDC, tracing, legacy integrations) keep working with little or no code change.",
+      "source_file": "docs/context-propagation.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_context_propagation_enable_automatic_context_propagation",
+      "label": "Hooks.enableAutomaticContextPropagation",
+      "file_type": "code",
+      "source_file": "docs/context-propagation.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_context_propagation_reactor_hooks_config",
+      "label": "ReactorHooksConfig",
+      "file_type": "code",
+      "source_file": "docs/context-propagation.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_context_propagation_context_propagation_config",
+      "label": "ContextPropagationConfig",
+      "file_type": "code",
+      "source_file": "docs/context-propagation.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_context_propagation_context_registry",
+      "label": "ContextRegistry.registerThreadLocalAccessor (ThreadLocalAccessor)",
+      "file_type": "code",
+      "source_file": "docs/context-propagation.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_context_propagation_reactor_context_preferred",
+      "label": "Why Reactor Context is still preferred",
+      "file_type": "rationale",
+      "rationale": "Context propagation is primarily for interoperability with ThreadLocal-dependent libraries; for application state such as tenant ids Reactor Context stays preferred because it is explicit, immutable, native to Reactor, free from ThreadLocal registration and lifecycle concerns, and easier to reason about and test.",
+      "source_file": "docs/context-propagation.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_context_propagation_thread_local_propagation_profile",
+      "label": "thread-local-propagation profile",
+      "file_type": "concept",
+      "source_file": "docs/context-propagation.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "docs_context_propagation_reactor_hooks_config",
+      "target": "docs_context_propagation_enable_automatic_context_propagation",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/context-propagation.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_context_propagation_context_propagation_config",
+      "target": "docs_context_propagation_context_registry",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/context-propagation.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_context_propagation_context_propagation_config",
+      "target": "docs_package_layout_tenant_context_holder",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/context-propagation.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_context_propagation_micrometer_context_propagation",
+      "target": "readme_threadlocal_antipattern",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/context-propagation.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_context_propagation_micrometer_context_propagation",
+      "target": "readme_tenant_context_missing_exception",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/context-propagation.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_context_propagation_micrometer_context_propagation",
+      "target": "readme_reactor_context",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "docs/context-propagation.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_context_propagation_reactor_context_preferred",
+      "target": "readme_reactor_context",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/context-propagation.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_context_propagation_thread_local_propagation_profile",
+      "target": "docs_package_layout_threadlocal_propagation_annotation",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "docs/context-propagation.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_context_propagation_thread_local_propagation_profile",
+      "target": "readme_spring_profiles",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/context-propagation.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "threadlocal_context_propagation_setup",
+      "label": "Micrometer ThreadLocal context propagation setup",
+      "nodes": [
+        "docs_context_propagation_micrometer_context_propagation",
+        "docs_context_propagation_enable_automatic_context_propagation",
+        "docs_context_propagation_context_registry",
+        "docs_context_propagation_reactor_hooks_config",
+        "docs_context_propagation_context_propagation_config"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/context-propagation.md"
+    }
+  ]
+}

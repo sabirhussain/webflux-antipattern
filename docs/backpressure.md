@@ -18,52 +18,29 @@ Trimmed; the connection handling and the other columns are omitted.
 
 ```java
 // UserExportRepositoryImpl
-return Flux .
-
-<User> create(sink ->{
-        // ... open the connection, prepare the statement, executeQuery()
-        while(!sink.
-
-isCancelled() &&rs.
-
-next()){
-User user = new User();
-        user.
-
-setId(rs.getLong("id"));
+return Flux.<User>create(sink -> {
+    // ... open the connection, prepare the statement, executeQuery()
+    while (!sink.isCancelled() && rs.next()) {
+        User user = new User();
+        user.setId(rs.getLong("id"));
         // ... the other columns
-        sink.
-
-next(user);              // pushed whether or not anyone asked for it
+        sink.next(user);              // pushed whether or not anyone asked for it
     }
-            sink.
-
-complete();
-// ... close the ResultSet, statement and connection in finally
-}).
-
-subscribeOn(userExportServiceScheduler);
+    sink.complete();
+    // ... close the ResultSet, statement and connection in finally
+}).subscribeOn(userExportServiceScheduler);
 ```
 
 ```java
 // UserExportServiceImpl
-return userExportRepository.findAllByTenantId(tenantId).
-
-map(UserDto::from)
-        .
-
-flatMap(user ->Mono.
-
-fromCallable(() ->{
-        fileSystemHelper.
-
-writeLine(channel, buffer, userExportHelper.toCsv(user));
+return userExportRepository.findAllByTenantId(tenantId)
+    .map(UserDto::from)
+    .flatMap(user -> Mono.fromCallable(() -> {
+        fileSystemHelper.writeLine(channel, buffer, userExportHelper.toCsv(user));
         // ... flush every 1,000 records
         return true;
-        }))
-        .
-
-then(/* final flush */);
+    }))
+    .then(/* final flush */);
 ```
 
 The loop's only check is for cancellation. The consumer's `request(n)` never reaches it.
@@ -97,43 +74,28 @@ Trimmed; error handling is omitted.
 ```java
 // UserExportRepositoryImpl
 return Flux.usingWhen(
-        openUserCursor(tenantId),                      // opens the ResultSet when subscribed to
+    openUserCursor(tenantId),                      // opens the ResultSet when subscribed to
+    cursor ->Flux.<User> generate(sink -> {        // called once per requested row
+        if(!cursor.next()) {
+            sink.complete();
+            return;
+        }
 
-cursor ->Flux .
-
-<User> generate(sink ->{        // called once per requested row
-        if(!cursor.
-
-next()){
-        sink.
-
-complete();
-                return;
-                        }
-                        sink.
-
-next(toUser(cursor.current()));
-        }),
-UserCursor::releaseResources                   // on complete, error or cancel
-).
-
-subscribeOn(userExportServiceScheduler);
+        sink.next(toUser(cursor.current()));
+    }),
+    UserCursor::releaseResources                   // on complete, error or cancel
+).subscribeOn(userExportServiceScheduler);
 ```
 
 ```java
 // UserExportServiceImpl
 userExportRepository.findAllByTenantId(tenantId)
-        .
-
-limitRate(FLUSH_INTERVAL)                     // ask upstream for 1,000 rows at a time
-        .
-
-map(UserDto::from)
-        .
-
-concatMap(user ->Mono.
-
-fromRunnable(() ->{ /* write the line, flush every 1,000 */ }))
+        .limitRate(FLUSH_INTERVAL)                     // ask upstream for 1,000 rows at a time
+        .switchIfEmpty(Flux.error(new EntityNotFoundException(tenantId, "Users")))
+        .map(UserDto::from)
+        .index()                                       // 0-based row number, used to decide when to flush
+        .concatMap(tuple -> Mono.fromRunnable(() ->
+            writeUser(tuple.getT1(),tuple.getT2(),channel,buffer)))  // write the line, flush every 1,000
 ```
 
 - `Flux.generate` calls its lambda once per requested element, so the cursor advances only for rows that
@@ -142,7 +104,10 @@ fromRunnable(() ->{ /* write the line, flush every 1,000 */ }))
   cancelled. `releaseResources()` closes the `ResultSet`, statement and connection and logs that it did.
 - `limitRate(1000)` asks upstream for rows in batches of 1,000, topping up as they are consumed, instead of
   an unbounded request. This caps the rows in flight at about 1,000.
-- `concatMap` handles one row at a time, so the shared buffer and counter are safe.
+- `concatMap` handles one row at a time, so the shared write buffer is safe. The row counter is gone: the
+  flush decision comes from `index()`, which is part of each element, not from a mutable `AtomicInteger`.
+- `switchIfEmpty` turns a tenant with no users into an `EntityNotFoundException`; see
+  [A tenant with no users](#a-tenant-with-no-users).
 - `setFetchSize(app.jdbc.fetch-size)` (default 1000) asks the driver to fetch in batches. It is only a
   hint: drivers differ, and this demo uses H2.
 
@@ -150,9 +115,9 @@ fromRunnable(() ->{ /* write the line, flush every 1,000 */ }))
 
 - `limitRate` is not the bound by itself. It limits what is *requested*, and that matters only if the
   source honours the request; see the table below. The memory bound comes from `Flux.generate`.
-- The upload step. Both profiles call `readFileBytes` (the whole CSV into a `byte[]`) and
-  `uploadFile(String, byte[])`, so for a very large export that is the next unbounded buffer.
-  Backpressure here covers the database-to-file stage only.
+- The upload step. `S3DummyStorageService.uploadFile(Path)` is called with the finished temp file. Neither
+  profile deletes that file, and the recommended service carries a `FIXME` that the exported email
+  addresses are PII. Backpressure here covers the database-to-file stage only.
 
 ## Try it
 
@@ -203,11 +168,25 @@ Content-Type: application/json
 {"fileUrl":"s3://dummy-bucket/users_<millis>.csv","checksum":"dummy-checksum"}
 ```
 
-Both profiles answer the same. The upload is a stub, but the CSV is real: `users_<millis>.csv` in
-`file.temp.dir` (default `java.io.tmpdir`), 137 lines for tenant 1 (a header and 136 users). The only
-visible difference is in the log: `recommended` prints
-`Within Recommended UserExportRepositoryImpl.UserCursor.releaseResources() - closing JDBC resources` once
-per export.
+For a tenant that has users, both profiles answer the same. The upload is a stub, but the CSV is real:
+`users_<millis>.csv` in `file.temp.dir` (default `java.io.tmpdir`), 137 lines for tenant 1 (a header and
+136 users), each ending in CRLF as RFC 4180 asks. The only visible difference is in the log: `recommended`
+prints `Within Recommended UserExportRepositoryImpl.UserCursor.releaseResources() - closing JDBC resources`
+once per export.
+
+### A tenant with no users
+
+The profiles differ here, and it is not about backpressure:
+
+- `recommended` fails the export with `EntityNotFoundException`, which
+  `exception.handler.EntityNotFoundExceptionHandler` turns into `404 Not Found`: a problem detail titled
+  `Entity Not Found`, with the detail `Users not found for tenant: <id>`.
+- `antipattern` has no such check. It uploads a CSV holding only the header and answers `201 Created`.
+
+The unit tests show each one:
+`service/export/antipattern/UserExportServiceImplTest#shouldWriteOnlyHeaderWhenTenantHasNoUsers` and
+`service/export/recommended/UserExportServiceImplTest#shouldFailWhenTenantHasNoUsers`. The temp file is not
+cleaned up in either case.
 
 ## Where in the code
 
@@ -216,13 +195,22 @@ per export.
 - `repository.UserExportRepository` - the `Flux<User> findAllByTenantId(long)` contract both
   implementations share.
 - `repository.antipattern.UserExportRepositoryImpl` / `repository.recommended.UserExportRepositoryImpl` -
-  the two producers. The recommended one reads its fetch size from `app.jdbc.fetch-size`.
+  the two producers. The recommended one reads its fetch size from `app.jdbc.fetch-size`, selects the six
+  exported columns instead of `SELECT *`, and reads a null timestamp as `null`.
 - `service.antipattern.UserExportServiceImpl` / `service.recommended.UserExportServiceImpl` - write the CSV
-  through an 8 MB buffer, flush every 1,000 rows, then upload. The antipattern one also reads the tenant
-  from a `ThreadLocal` (antipatterns 1 and 2); the recommended one reads it from the Reactor `Context`.
-- `service.S3DummyStorageService` - the stub upload (500 ms) and `dto.S3File`, its result.
-  `helper.FileSystemHelper` and `helper.UserExportHelper` do the file and CSV work.
+  through a write buffer (8 MB direct buffer in the antipattern, 1 MB heap buffer in the recommended one),
+  flush every 1,000 rows, then upload. A record larger than the buffer is split across flushes. The
+  antipattern one also reads the tenant from a `ThreadLocal` (antipatterns 1 and 2); the recommended one
+  reads it from the Reactor `Context`.
+- `service.S3DummyStorageService` - the stub upload (500 ms) of the temp file's `Path`, and `dto.S3File`,
+  its result.
+- `helper.FileSystemHelper` and `helper.UserExportHelper` do the file and CSV work: CRLF-terminated
+  records, RFC 4180 quoting, and a `'` prefix on any field that starts with `=`, `+`, `-`, `@`, tab or CR,
+  so a spreadsheet does not read it as a formula (CSV injection).
+- `exception.EntityNotFoundException` and `exception.handler.EntityNotFoundExceptionHandler` - the `404` for
+  a tenant with no users, thrown by the recommended service only.
 - `config.SchedulerConfig` - the `userExportServiceScheduler` pool both repositories and services run on.
 - Tests: `repository/{antipattern,recommended}/UserExportRepositoryImplTest` (the demand tests above),
-  `service/antipattern/UserExportServiceImplTest` (CSV content, flush boundaries, failures) and
-  `resource/UserExportResource_IT` (both profiles over HTTP).
+  `service/export/{antipattern,recommended}/UserExportServiceImplTest` on the shared
+  `service/export/UserExportTestBase` (CSV content and escaping, flush boundaries, failures), and
+  `resource/UserExportResource_IT` and `resource/UserExportResource_5xxError_IT` (both profiles over HTTP).

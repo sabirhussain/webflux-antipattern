@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -22,6 +23,8 @@ import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 
 import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -163,14 +166,22 @@ class UserExportServiceImplTest extends UserExportTestBase {
 
         // 1000 is FLUSH_INTERVAL in the service: probe just below, on, just above and a multiple of it
         @ParameterizedTest(name = "{0} users")
-        @ValueSource(ints = {0, 1, 999, 1000, 1001, 2000, 2500})
-        void shouldWriteEveryRecordInOrderAroundTheFlushInterval(int userCount) {
+        @CsvSource({
+                "1,     1",
+                "999,   1",
+                "1000,  2",
+                "1001,  2",
+                "2000,  3",
+                "2500,  3"
+        })
+        void shouldWriteEveryRecordInOrderAroundTheFlushInterval(int userCount, int expectedFlushes) throws Exception {
             stubs.arrangeTemporaryFilesAndUpload();
             when(userExportRepository.findAllByTenantId(anyLong()))
                     .thenReturn(Flux.range(1, userCount).map(i -> user(i, 7L, "user" + i, "user" + i + "@example.com")));
             TenantContextHolder.setContext(new TenantContext(TENANT_ID), true);
 
             verifiers.verifyExportSucceeds(FILE_NAME);
+            verify(fileSystemHelper, times(expectedFlushes)).flushBuffer(any(FileChannel.class), any(ByteBuffer.class));
 
             String[] expectedRows = IntStream.rangeClosed(1, userCount)
                     .mapToObj(i -> row(i, 7L, "user" + i, "user" + i + "@example.com"))

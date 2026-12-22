@@ -1,0 +1,319 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_java",
+      "label": "PaymentExceptionHandler.java",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler",
+      "label": "PaymentExceptionHandler",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L10",
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "restcontrolleradvice",
+      "label": "RestControllerAdvice",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java"
+    },
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler_handlefraudulentcardexception",
+      "label": ".handleFraudulentCardException()",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L13",
+      "_java_ret": "ProblemDetail",
+      "_callable": true
+    },
+    {
+      "id": "fraudulentcardexception",
+      "label": "FraudulentCardException",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java"
+    },
+    {
+      "id": "problemdetail",
+      "label": "ProblemDetail",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java"
+    },
+    {
+      "id": "exceptionhandler",
+      "label": "ExceptionHandler",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java"
+    },
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler_handlesanctionedcustomerexception",
+      "label": ".handleSanctionedCustomerException()",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L20",
+      "_java_ret": "ProblemDetail",
+      "_callable": true
+    },
+    {
+      "id": "sanctionedcustomerexception",
+      "label": "SanctionedCustomerException",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_java",
+      "target": "fraudulentcardexception",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_java",
+      "target": "sanctionedcustomerexception",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_java",
+      "target": "httpstatus",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_java",
+      "target": "problemdetail",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_java",
+      "target": "exceptionhandler",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_java",
+      "target": "restcontrolleradvice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_java",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler",
+      "target": "restcontrolleradvice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L10",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler_handlefraudulentcardexception",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler_handlefraudulentcardexception",
+      "target": "fraudulentcardexception",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler_handlefraudulentcardexception",
+      "target": "problemdetail",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler_handlefraudulentcardexception",
+      "target": "exceptionhandler",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler_handlefraudulentcardexception",
+      "target": "fraudulentcardexception",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler_handlesanctionedcustomerexception",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler_handlesanctionedcustomerexception",
+      "target": "sanctionedcustomerexception",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler_handlesanctionedcustomerexception",
+      "target": "problemdetail",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler_handlesanctionedcustomerexception",
+      "target": "exceptionhandler",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler_handlesanctionedcustomerexception",
+      "target": "sanctionedcustomerexception",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler_handlefraudulentcardexception",
+      "callee": "forStatusAndDetail",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L15",
+      "receiver": "ProblemDetail",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler_handlefraudulentcardexception",
+      "callee": "getMessage",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L15",
+      "receiver": "ex",
+      "lang": "java",
+      "receiver_type": "FraudulentCardException"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler_handlefraudulentcardexception",
+      "callee": "setTitle",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L16",
+      "receiver": "problemDetail",
+      "lang": "java",
+      "receiver_type": "ProblemDetail"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler_handlesanctionedcustomerexception",
+      "callee": "forStatusAndDetail",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L22",
+      "receiver": "ProblemDetail",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler_handlesanctionedcustomerexception",
+      "callee": "getMessage",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L22",
+      "receiver": "ex",
+      "lang": "java",
+      "receiver_type": "SanctionedCustomerException"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_exception_handler_paymentexceptionhandler_paymentexceptionhandler_handlesanctionedcustomerexception",
+      "callee": "setTitle",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java",
+      "source_location": "L23",
+      "receiver": "problemDetail",
+      "lang": "java",
+      "receiver_type": "ProblemDetail"
+    }
+  ]
+}
