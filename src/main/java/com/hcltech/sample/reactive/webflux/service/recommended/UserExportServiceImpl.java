@@ -5,6 +5,7 @@ import com.hcltech.sample.reactive.webflux.ctx.TenantContext;
 import com.hcltech.sample.reactive.webflux.dto.S3File;
 import com.hcltech.sample.reactive.webflux.dto.UserDto;
 import com.hcltech.sample.reactive.webflux.exception.DataExportException;
+import com.hcltech.sample.reactive.webflux.exception.EntityNotFoundException;
 import com.hcltech.sample.reactive.webflux.exception.TenantContextMissingException;
 import com.hcltech.sample.reactive.webflux.helper.FileSystemHelper;
 import com.hcltech.sample.reactive.webflux.helper.UserExportHelper;
@@ -14,6 +15,7 @@ import com.hcltech.sample.reactive.webflux.service.UserExportService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 
@@ -22,7 +24,6 @@ import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
-import java.util.concurrent.atomic.AtomicInteger;
 
 @Service
 @RequiredArgsConstructor
@@ -31,7 +32,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class UserExportServiceImpl implements UserExportService {
     //FIXME: externalize to properties file
     private static final String HEADER_RECORD = "id,tenantId,username,email,createdAt,updatedAt";
-    private static final int BUFFER_SIZE = 8 * 1024 * 1024; // 8 MB
+    private static final int BUFFER_SIZE = 1024 * 1024; // 1 MB
     private static final int FLUSH_INTERVAL = 1000; // flush every 1000 records
 
     private final UserExportRepository userExportRepository;
@@ -40,15 +41,18 @@ public class UserExportServiceImpl implements UserExportService {
     private final UserExportHelper userExportHelper;
     private final Scheduler userExportServiceScheduler;
 
+    /**
+     * FIXME: Since this is for backpressure demonstration, PII issue in the exported CSV like user's email is not addressed here.
+     * FIXME: Also temp file cleanup is not handled here.
+     */
     @Override
     public Mono<S3File> exportUsersAsCsv(String targetFileName) {
         return getTenantIdFromContext()
                 .doOnNext(tenantId -> log.info("Tenant ID from context: {}", tenantId))
                 .flatMap(tenantId -> fileSystemHelper.getTemporaryFilePath(targetFileName)
                         .flatMap(tempFilePath -> writeUsersToCsvFile(tempFilePath, tenantId)
-                                .then(fileSystemHelper.readFileBytes(tempFilePath)))
-                        .flatMap(bytes -> storageService.uploadFile(targetFileName, bytes)
-                                .switchIfEmpty(Mono.error(new IllegalStateException("Upload returned empty"))))
+                                .then(Mono.defer(() -> storageService.uploadFile(tempFilePath))))
+                        .switchIfEmpty(Mono.error(new IllegalStateException("Upload returned empty")))
                 ).subscribeOn(userExportServiceScheduler);
     }
 
@@ -58,7 +62,6 @@ public class UserExportServiceImpl implements UserExportService {
                 fileResources -> {
                     ByteBuffer buffer = fileResources.buffer;
                     FileChannel channel = fileResources.channel;
-                    AtomicInteger unflushedRecords = new AtomicInteger(0);
 
                     /**
                      * Demonstrates backpressure by limiting how much demand is propagated upstream at a time.
@@ -76,34 +79,40 @@ public class UserExportServiceImpl implements UserExportService {
                      * via request(n).
                      */
                     return Mono.fromRunnable(() -> writeHeader(channel, buffer)).then(
-                            userExportRepository.findAllByTenantId(tenantId).limitRate(FLUSH_INTERVAL).map(UserDto::from)
-                                    .concatMap(user -> Mono.fromRunnable(() -> {
-                                                try {
-                                                    fileSystemHelper.writeLine(channel, buffer, userExportHelper.toCsv(user));
-                                                    int currentUnflushedRecords = unflushedRecords.incrementAndGet();
-
-                                                    if (currentUnflushedRecords >= FLUSH_INTERVAL) {
-                                                        fileSystemHelper.flushBuffer(channel, buffer);
-                                                        channel.force(false);
-                                                        unflushedRecords.set(0);
-                                                    }
-                                                } catch (IOException ex) {
-                                                    throw new DataExportException("User export: Failed to write line", ex);
-                                                }
-                                            }
-                                    )).then(Mono.fromRunnable(() -> {
-                                        try {
-                                            fileSystemHelper.flushBuffer(channel, buffer);
-                                            channel.force(true);
-                                            log.info("CSV file created at: {}", tempFilePath.toAbsolutePath());
-                                        } catch (IOException ex) {
-                                            throw new DataExportException("User Export: Failed to flush and force channel", ex);
-                                        }
-                                    })));
-
+                            userExportRepository.findAllByTenantId(tenantId).limitRate(FLUSH_INTERVAL)
+                                    .switchIfEmpty(Flux.error(new EntityNotFoundException(tenantId, "Users")))
+                                    .map(UserDto::from).index()
+                                    .concatMap(tuple -> Mono.fromRunnable(() ->
+                                            writeUser(tuple.getT1(), tuple.getT2(), channel, buffer)
+                                    )).then(Mono.fromRunnable(() ->
+                                            finalizeCsvExport(tempFilePath, channel, buffer)
+                                    )));
                 },
                 FileResources::close
         );
+    }
+
+    private void finalizeCsvExport(Path tempFilePath, FileChannel channel, ByteBuffer buffer) {
+        try {
+            fileSystemHelper.flushBuffer(channel, buffer); //flushing any remaining data in the buffer
+            channel.force(true);
+            log.info("CSV file created at: {}", tempFilePath.toAbsolutePath());
+        } catch (IOException ex) {
+            throw new DataExportException("User Export: Failed to flush and force channel", ex);
+        }
+    }
+
+    private void writeUser(long index, UserDto user, FileChannel channel, ByteBuffer buffer) {
+        try {
+            fileSystemHelper.writeLine(channel, buffer, userExportHelper.toCsv(user));
+
+            if (index % FLUSH_INTERVAL == 0) {
+                fileSystemHelper.flushBuffer(channel, buffer);
+                channel.force(false);
+            }
+        } catch (IOException ex) {
+            throw new DataExportException("User export: Failed to write line", ex);
+        }
     }
 
     private void writeHeader(FileChannel channel, ByteBuffer buffer) {
@@ -122,7 +131,7 @@ public class UserExportServiceImpl implements UserExportService {
     }
 
     private FileResources openFileResources(Path filePath) throws IOException {
-        FileChannel channel = FileChannel.open(filePath, StandardOpenOption.CREATE, StandardOpenOption.WRITE);
+        FileChannel channel = FileChannel.open(filePath, StandardOpenOption.CREATE, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING);
         ByteBuffer buffer = ByteBuffer.allocate(BUFFER_SIZE);
         return new FileResources(channel, buffer);
     }

@@ -1,6 +1,7 @@
 package com.hcltech.sample.reactive.webflux.helper;
 
 import lombok.NonNull;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Mono;
@@ -19,25 +20,25 @@ public class FileSystemHelper {
 
     public Mono<Path> getTemporaryFilePath(@NonNull String targetFileName) {
         return Mono.fromCallable(() -> {
-            String tempFile = String.format("%s/%s", tempDir, targetFileName);
-            Path tempFilePath = Path.of(tempFile);
+            Path tempFilePath = Path.of(tempDir).resolve(targetFileName).normalize();
             Files.createDirectories(tempFilePath.getParent());
             return tempFilePath;
         });
     }
 
-    public Mono<byte[]> readFileBytes(@NonNull Path filePath) {
-        return Mono.fromCallable(() -> Files.readAllBytes(filePath));
-    }
-
     public void writeLine(@NonNull FileChannel channel, @NonNull ByteBuffer buffer, @NonNull String line) throws IOException {
-        byte[] bytes = String.format("%s%s", line, System.lineSeparator()).getBytes(StandardCharsets.UTF_8);
+        byte[] bytes = line.concat(StringUtils.CR).concat(StringUtils.LF).getBytes(StandardCharsets.UTF_8);
+        int offset = 0;
 
-        if (buffer.remaining() < bytes.length) {
-            flushBuffer(channel, buffer);
+        while (offset < bytes.length) {
+            int length = Math.min(buffer.remaining(), bytes.length - offset);
+            buffer.put(bytes, offset, length);
+            offset += length;
+
+            if (buffer.remaining() == 0) {
+                flushBuffer(channel, buffer);
+            }
         }
-
-        buffer.put(bytes);
     }
 
     public void flushBuffer(@NonNull FileChannel channel, @NonNull ByteBuffer buffer) throws IOException {

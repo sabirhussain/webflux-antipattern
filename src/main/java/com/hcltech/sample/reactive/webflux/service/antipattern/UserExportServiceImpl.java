@@ -49,9 +49,8 @@ public class UserExportServiceImpl implements UserExportService {
                 .map(TenantContext::tenantId).doOnNext(tenantId -> log.info("Tenant ID from context: {}", tenantId))
                 .flatMap(tenantId -> fileSystemHelper.getTemporaryFilePath(targetFileName)
                         .flatMap(tempFilePath -> writeUsersToCsvFile(tempFilePath, tenantId)
-                                .then(fileSystemHelper.readFileBytes(tempFilePath)))
-                        .flatMap(bytes -> storageService.uploadFile(targetFileName, bytes)
-                                .switchIfEmpty(Mono.error(new IllegalStateException("Upload returned empty"))))
+                                .then(Mono.defer(() -> storageService.uploadFile(tempFilePath))))
+                        .switchIfEmpty(Mono.error(new IllegalStateException("Upload returned empty")))
                 ).subscribeOn(userExportServiceScheduler);
     }
 

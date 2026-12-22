@@ -118,7 +118,6 @@ class UserExportRepositoryImplTest {
         Mockito.when(dataSource.getConnection()).thenReturn(mockConnection);
         Mockito.when(mockConnection.prepareStatement(Mockito.anyString())).thenReturn(mockPreparedStatement);
         Mockito.when(mockPreparedStatement.executeQuery()).thenReturn(mockResultSet);
-        Mockito.when(mockResultSet.next()).thenReturn(false);
         Mockito.doThrow(new SQLException("Failed to close Connection")).when(mockConnection).close();
 
         Flux<User> users = userExportRepository.findAllByTenantId(tenantId);

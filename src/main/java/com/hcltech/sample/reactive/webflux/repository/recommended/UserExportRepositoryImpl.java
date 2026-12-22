@@ -5,7 +5,6 @@ import com.hcltech.sample.reactive.webflux.exception.RepositoryException;
 import com.hcltech.sample.reactive.webflux.model.User;
 import com.hcltech.sample.reactive.webflux.repository.UserExportRepository;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.ObjectUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
 import reactor.core.publisher.Flux;
@@ -17,12 +16,13 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.Instant;
 
 @Repository
 @Recommended
 @Slf4j
 public class UserExportRepositoryImpl implements UserExportRepository {
-    private final String FIND_ALL_BY_TENANT_ID_SQL = "SELECT * FROM users WHERE tenant_id = ?";
+    private final String FIND_ALL_BY_TENANT_ID_SQL = "SELECT id, tenant_id, username, email, created_at, updated_at FROM users WHERE tenant_id = ?";
 
     private final DataSource dataSource;
     private final Scheduler userExportServiceScheduler;
@@ -101,9 +101,17 @@ public class UserExportRepositoryImpl implements UserExportRepository {
         user.setTenantId(rs.getLong("tenant_id"));
         user.setUsername(rs.getString("username"));
         user.setEmail(rs.getString("email"));
-        user.setCreatedAt(ObjectUtils.getIfNull(rs.getTimestamp("created_at").toInstant(), null));
-        user.setUpdatedAt(ObjectUtils.getIfNull(rs.getTimestamp("updated_at").toInstant(), null));
+        user.setCreatedAt(toInstant(rs, "created_at"));
+        user.setUpdatedAt(toInstant(rs, "updated_at"));
         return user;
+    }
+
+    private Instant toInstant(ResultSet rs, String column) throws SQLException {
+        if (rs.getTimestamp(column) == null) {
+            return null;
+        }
+
+        return rs.getTimestamp(column).toInstant();
     }
 
     private record UserCursor(Connection conn, PreparedStatement ps, ResultSet rs) {
