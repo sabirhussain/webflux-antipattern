@@ -1,0 +1,672 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_java",
+      "label": "UserExportResource_5xxError_IT.java",
+      "file_type": "code",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it",
+      "label": "UserExportResource_5xxError_IT",
+      "file_type": "code",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L18",
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "springboottest",
+      "label": "SpringBootTest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java"
+    },
+    {
+      "id": "autoconfigurewebtestclient",
+      "label": "AutoConfigureWebTestClient",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java"
+    },
+    {
+      "id": "datasource",
+      "label": "DataSource",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java"
+    },
+    {
+      "id": "webtestclient",
+      "label": "WebTestClient",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java"
+    },
+    {
+      "id": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it_actandassert5xxservererror",
+      "label": ".actAndAssert5xxServerError()",
+      "file_type": "code",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L27",
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_antipatternprofile",
+      "label": "AntipatternProfile",
+      "file_type": "code",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L34",
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "nested",
+      "label": "Nested",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java"
+    },
+    {
+      "id": "activeprofiles",
+      "label": "ActiveProfiles",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java"
+    },
+    {
+      "id": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_antipatternprofile_shouldanswerinternalservererrorwhenconnectionisunavailable",
+      "label": ".shouldAnswerInternalServerErrorWhenConnectionIsUnavailable()",
+      "file_type": "code",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L38",
+      "_callable": true
+    },
+    {
+      "id": "test",
+      "label": "Test",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java"
+    },
+    {
+      "id": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_recommendedprofile",
+      "label": "RecommendedProfile",
+      "file_type": "code",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L45",
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_recommendedprofile_shouldanswerinternalservererrorwhenconnectionisunavailable",
+      "label": ".shouldAnswerInternalServerErrorWhenConnectionIsUnavailable()",
+      "file_type": "code",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L49",
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_java",
+      "target": "nested",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_java",
+      "target": "test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_java",
+      "target": "autowired",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_java",
+      "target": "springboottest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_java",
+      "target": "autoconfigurewebtestclient",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_java",
+      "target": "activeprofiles",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_java",
+      "target": "mockitospybean",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_java",
+      "target": "webtestclient",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_java",
+      "target": "datasource",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_java",
+      "target": "sqlexception",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_java",
+      "target": "dothrow",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_java",
+      "target": "random_port",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_java",
+      "target": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it",
+      "target": "springboottest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it",
+      "target": "autoconfigurewebtestclient",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it",
+      "target": "datasource",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it",
+      "target": "webtestclient",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it",
+      "target": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it_actandassert5xxservererror",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it_actandassert5xxservererror",
+      "target": "webtestclient",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it",
+      "target": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_antipatternprofile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_antipatternprofile",
+      "target": "nested",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_antipatternprofile",
+      "target": "activeprofiles",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_antipatternprofile",
+      "target": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_antipatternprofile_shouldanswerinternalservererrorwhenconnectionisunavailable",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L38",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_antipatternprofile_shouldanswerinternalservererrorwhenconnectionisunavailable",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L38",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it",
+      "target": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_recommendedprofile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L45",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_recommendedprofile",
+      "target": "nested",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L45",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_recommendedprofile",
+      "target": "activeprofiles",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L45",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_recommendedprofile",
+      "target": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_recommendedprofile_shouldanswerinternalservererrorwhenconnectionisunavailable",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L49",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_recommendedprofile_shouldanswerinternalservererrorwhenconnectionisunavailable",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L49",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_antipatternprofile_shouldanswerinternalservererrorwhenconnectionisunavailable",
+      "target": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it_actandassert5xxservererror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L41",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_recommendedprofile_shouldanswerinternalservererrorwhenconnectionisunavailable",
+      "target": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it_actandassert5xxservererror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L52",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it_actandassert5xxservererror",
+      "callee": "is5xxServerError",
+      "is_member_call": true,
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L28",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "expectStatus",
+        [
+          "call",
+          "exchange",
+          [
+            "call",
+            "header",
+            [
+              "call",
+              "uri",
+              [
+                "call",
+                "post",
+                [
+                  "type",
+                  "WebTestClient"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it_actandassert5xxservererror",
+      "callee": "expectStatus",
+      "is_member_call": true,
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L28",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "exchange",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "uri",
+            [
+              "call",
+              "post",
+              [
+                "type",
+                "WebTestClient"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it_actandassert5xxservererror",
+      "callee": "exchange",
+      "is_member_call": true,
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L28",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "uri",
+          [
+            "call",
+            "post",
+            [
+              "type",
+              "WebTestClient"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it_actandassert5xxservererror",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L28",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "uri",
+        [
+          "call",
+          "post",
+          [
+            "type",
+            "WebTestClient"
+          ]
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it_actandassert5xxservererror",
+      "callee": "uri",
+      "is_member_call": true,
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L28",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "post",
+        [
+          "type",
+          "WebTestClient"
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_userexportresource_5xxerror_it_actandassert5xxservererror",
+      "callee": "post",
+      "is_member_call": true,
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L28",
+      "receiver": "webTestClient",
+      "lang": "java",
+      "receiver_type": "WebTestClient"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_antipatternprofile_shouldanswerinternalservererrorwhenconnectionisunavailable",
+      "callee": "getConnection",
+      "is_member_call": true,
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L40",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "when",
+        [
+          "call",
+          "doThrow",
+          null
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_antipatternprofile_shouldanswerinternalservererrorwhenconnectionisunavailable",
+      "callee": "when",
+      "is_member_call": true,
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L40",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "doThrow",
+        null
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_antipatternprofile_shouldanswerinternalservererrorwhenconnectionisunavailable",
+      "callee": "doThrow",
+      "is_member_call": false,
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L40",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_antipatternprofile_shouldanswerinternalservererrorwhenconnectionisunavailable",
+      "callee": "SQLException",
+      "is_member_call": false,
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L40",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_recommendedprofile_shouldanswerinternalservererrorwhenconnectionisunavailable",
+      "callee": "getConnection",
+      "is_member_call": true,
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L51",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "when",
+        [
+          "call",
+          "doThrow",
+          null
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_recommendedprofile_shouldanswerinternalservererrorwhenconnectionisunavailable",
+      "callee": "when",
+      "is_member_call": true,
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L51",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "doThrow",
+        null
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_recommendedprofile_shouldanswerinternalservererrorwhenconnectionisunavailable",
+      "callee": "doThrow",
+      "is_member_call": false,
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L51",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_test_java_com_hcltech_sample_reactive_webflux_resource_userexportresource_5xxerror_it_recommendedprofile_shouldanswerinternalservererrorwhenconnectionisunavailable",
+      "callee": "SQLException",
+      "is_member_call": false,
+      "source_file": "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "source_location": "L51",
+      "receiver": null,
+      "lang": "java"
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "UserExportResource_5xxError_IT",
+      "source_file": "$graphify-root$/src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java",
+      "fields": {
+        "dataSource": "DataSource",
+        "webTestClient": "WebTestClient"
+      }
+    }
+  ]
+}

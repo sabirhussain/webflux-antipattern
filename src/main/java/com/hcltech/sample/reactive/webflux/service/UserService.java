@@ -8,4 +8,6 @@ public interface UserService {
     Flux<UserDto> getAllUsers();
 
     Mono<UserDto> getUser(long id);
+
+    Mono<Long> getUserCount();
 }

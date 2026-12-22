@@ -26,4 +26,9 @@ class SchedulerConfig {
     Scheduler tenantServiceScheduler() {
         return Schedulers.newBoundedElastic(10, 1_000, "tenant-service-worker");
     }
+
+    @Bean(destroyMethod = "dispose")
+    Scheduler userExportServiceScheduler() {
+        return Schedulers.newBoundedElastic(10, 1_000, "user-export-service-worker");
+    }
 }

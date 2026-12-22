@@ -1,11 +1,11 @@
 {
   "README.md": {
-    "size": 10106,
-    "mtime_ns": 1795603424973205168,
-    "indexed_at_ns": 1795679373258048000,
-    "word_count": 1306,
+    "size": 8931,
+    "mtime_ns": 1797953842984855851,
+    "indexed_at_ns": 1797962495326186000,
+    "word_count": 1113,
     "hashes": {
-      "readme.md": "a973395c65e51b7a30a5e32ea5bf0827d7f1220f429cfe53d7358d53f6f2ad24"
+      "readme.md": "b0e4b396e77be38301e59b6f46865420d7123981a69e233510823d2a4bd1f2a5"
     }
   },
   "mvnw": {
@@ -18,10 +18,13 @@
     }
   },
   "pom.xml": {
-    "size": 5672,
-    "mtime_ns": 1795610840155000000,
-    "indexed_at_ns": 1795679358717668000,
-    "word_count": 162
+    "size": 5817,
+    "mtime_ns": 1795809690018529783,
+    "indexed_at_ns": 1797962494293731000,
+    "word_count": 166,
+    "hashes": {
+      "pom.xml": "15c652d0e20b1fe7cbfd8331d24e04517f158dc12cfe6a8b3b8f9abc4e4550df"
+    }
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/WebfluxAntipatternApplication.java": {
     "size": 364,
@@ -31,29 +34,23 @@
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/annotation/AntiPattern.java": {
     "size": 395,
-    "mtime_ns": 1795601658073000000,
-    "indexed_at_ns": 1795679372541723000,
-    "word_count": 20,
-    "hashes": {
-      "src/main/java/com/hcltech/sample/reactive/webflux/annotation/antipattern.java": "444865774ddf5872f837abf6f832e7160b2a473ef3648d8d7587f527dc81823b"
-    }
+    "mtime_ns": 1795685705391325073,
+    "indexed_at_ns": 1797962474693091000,
+    "word_count": 20
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/annotation/Recommended.java": {
     "size": 395,
-    "mtime_ns": 1795601658071000000,
-    "indexed_at_ns": 1795679372556996000,
-    "word_count": 20,
-    "hashes": {
-      "src/main/java/com/hcltech/sample/reactive/webflux/annotation/recommended.java": "a7725a6b880b7ad052f3779be43b8f80da73fd3bbabc8be6008e2b33cd8cd094"
-    }
+    "mtime_ns": 1795685705391574865,
+    "indexed_at_ns": 1797962474693592000,
+    "word_count": 20
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/config/SchedulerConfig.java": {
-    "size": 1431,
-    "mtime_ns": 1795678038105000000,
-    "indexed_at_ns": 1795679372557765000,
-    "word_count": 158,
+    "size": 1606,
+    "mtime_ns": 1796405104909000000,
+    "indexed_at_ns": 1797962494308449000,
+    "word_count": 169,
     "hashes": {
-      "src/main/java/com/hcltech/sample/reactive/webflux/config/schedulerconfig.java": "48dc2fe4e0b08c7fdfc3ede156c149f2d99cc2c6a4897923c09c313d1552e32c"
+      "src/main/java/com/hcltech/sample/reactive/webflux/config/schedulerconfig.java": "3b49543312cdc15a4a9b409d00e56ca0570631ea00b673c96aacb63d56c03817"
     }
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/ctx/TenantContext.java": {
@@ -111,21 +108,21 @@
     }
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/filter/antipattern/TenantIdentifierFilter.java": {
-    "size": 2523,
-    "mtime_ns": 1795630917017000000,
-    "indexed_at_ns": 1795679372558444000,
+    "size": 2521,
+    "mtime_ns": 1796205534502018284,
+    "indexed_at_ns": 1797962494311857000,
     "word_count": 159,
     "hashes": {
-      "src/main/java/com/hcltech/sample/reactive/webflux/filter/antipattern/tenantidentifierfilter.java": "59ce88f8662dd8d215ca3cad4a151285da4aff5c6408f5bb28a4ee61826e5b00"
+      "src/main/java/com/hcltech/sample/reactive/webflux/filter/antipattern/tenantidentifierfilter.java": "55b03eb774fd0f8b019bc78ad89eb5016680eb7d6ba240a53b7c4d7f15f8a4ae"
     }
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/filter/recommended/TenantIdentifierFilter.java": {
-    "size": 2457,
-    "mtime_ns": 1795630951870000000,
-    "indexed_at_ns": 1795679372559148000,
+    "size": 2455,
+    "mtime_ns": 1796205534502415202,
+    "indexed_at_ns": 1797962494312235000,
     "word_count": 151,
     "hashes": {
-      "src/main/java/com/hcltech/sample/reactive/webflux/filter/recommended/tenantidentifierfilter.java": "2b4d8514417fc7715e4c0c1bbb2058abd34150763a3ae115fc12b91db4eff68d"
+      "src/main/java/com/hcltech/sample/reactive/webflux/filter/recommended/tenantidentifierfilter.java": "62ad621117c95174c08aab763034bd36584d95c902f9d65d9ba9d875f05cefd9"
     }
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/model/Tenant.java": {
@@ -139,12 +136,9 @@
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/model/User.java": {
     "size": 1010,
-    "mtime_ns": 1795599767183000000,
-    "indexed_at_ns": 1795679372559463000,
-    "word_count": 112,
-    "hashes": {
-      "src/main/java/com/hcltech/sample/reactive/webflux/model/user.java": "a27d121a495c9d549bca74db0209f7659b5359c6a27d979daa710f0283c60d8d"
-    }
+    "mtime_ns": 1795685705393513952,
+    "indexed_at_ns": 1797962474706130000,
+    "word_count": 112
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/repository/TenantRepository.java": {
     "size": 252,
@@ -174,12 +168,12 @@
     }
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/resource/UserResource.java": {
-    "size": 1838,
-    "mtime_ns": 1795631398488000000,
-    "indexed_at_ns": 1795679372559797000,
-    "word_count": 129,
+    "size": 2072,
+    "mtime_ns": 1796226922224000000,
+    "indexed_at_ns": 1797962494314635000,
+    "word_count": 157,
     "hashes": {
-      "src/main/java/com/hcltech/sample/reactive/webflux/resource/userresource.java": "9087228367407834755e0b47b500160ef1533512b222ef3c00bd38ac85a44e1f"
+      "src/main/java/com/hcltech/sample/reactive/webflux/resource/userresource.java": "85f82f4e3c2d42c4fec7fa4517a8fe91037b5c3ce35360986d8011254a7a4506"
     }
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/service/TenantService.java": {
@@ -192,48 +186,45 @@
     }
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/service/UserService.java": {
-    "size": 286,
-    "mtime_ns": 1794834823966000000,
-    "indexed_at_ns": 1795461513213919000,
-    "word_count": 18,
+    "size": 318,
+    "mtime_ns": 1796226516415000000,
+    "indexed_at_ns": 1797962494316995000,
+    "word_count": 20,
     "hashes": {
-      "src/main/java/com/hcltech/sample/reactive/webflux/service/userservice.java": "43fe0ded405a9aa78a8c3fda2e3bee1c5bee64c0cb3dffd47fb087c23aacc9c9"
+      "src/main/java/com/hcltech/sample/reactive/webflux/service/userservice.java": "f4ffce3a200ba7e7cce421e36d1c422f973f4eda4a31c9f26015fb90e9f13e9a"
     }
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserServiceImpl.java": {
-    "size": 3286,
-    "mtime_ns": 1795675512736000000,
-    "indexed_at_ns": 1795679372560519000,
-    "word_count": 253,
+    "size": 3403,
+    "mtime_ns": 1796226657554000000,
+    "indexed_at_ns": 1797962494318031000,
+    "word_count": 261,
     "hashes": {
-      "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/userserviceimpl.java": "8160ab4e1cef8d92258245b78799798c70c2ebd9ef32798a861b33e73ae60094"
+      "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/userserviceimpl.java": "20767709fce3fcc2b8ba58bf6c1a89e24e2facb495d841c1891296cebf06b0ed"
     }
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/service/recommended/UserServiceImpl.java": {
-    "size": 2506,
-    "mtime_ns": 1795675512731000000,
-    "indexed_at_ns": 1795679372561238000,
-    "word_count": 148,
+    "size": 2776,
+    "mtime_ns": 1796226917017000000,
+    "indexed_at_ns": 1797962494319550000,
+    "word_count": 176,
     "hashes": {
-      "src/main/java/com/hcltech/sample/reactive/webflux/service/recommended/userserviceimpl.java": "07bde052a4ba5e8ba487e8c6ac9b6544a74bb1138da251c08ce29a1850e2d191"
+      "src/main/java/com/hcltech/sample/reactive/webflux/service/recommended/userserviceimpl.java": "53c1248ab44f45c6774c6aac54ffd2e1b59246e76860932fcb6ccea1b4a53384"
     }
   },
   "src/main/resources/application.yaml": {
     "size": 169,
-    "mtime_ns": 1795596291718000000,
-    "indexed_at_ns": 1795679372561529000,
-    "word_count": 15,
-    "hashes": {
-      "src/main/resources/application.yaml": "290c03e202b46ecc8bf8ffafbe10ceb9a3b80de3bb685f1a0af9b3a652fc83a8"
-    }
+    "mtime_ns": 1796229020584413666,
+    "indexed_at_ns": 1797962474717659000,
+    "word_count": 15
   },
   "src/main/resources/data.sql": {
-    "size": 5882,
-    "mtime_ns": 1794561431632499357,
-    "indexed_at_ns": 1795461513215274000,
-    "word_count": 581,
+    "size": 6197,
+    "mtime_ns": 1796226977072000000,
+    "indexed_at_ns": 1797962494319996000,
+    "word_count": 622,
     "hashes": {
-      "src/main/resources/data.sql": "4a1a61fd56e38bbaf82376b2cf2df833fca5f4936f67473e28e6acda8f8776b0"
+      "src/main/resources/data.sql": "b03972f58ee062b70e288ebc58f28e96ce61b0986a38677e1dd27844b97eaf1a"
     }
   },
   "src/main/resources/schema.sql": {
@@ -256,29 +247,23 @@
   },
   "src/test/java/com/hcltech/sample/reactive/webflux/annotation/AntiPatternTest.java": {
     "size": 608,
-    "mtime_ns": 1795601658069000000,
-    "indexed_at_ns": 1795679372561869000,
-    "word_count": 33,
-    "hashes": {
-      "src/test/java/com/hcltech/sample/reactive/webflux/annotation/antipatterntest.java": "23954d85e03e4c430ab97a7dcaa114130b6f0cbf059db4b8f033c14d8b43cd60"
-    }
+    "mtime_ns": 1795685705395644956,
+    "indexed_at_ns": 1797962474718770000,
+    "word_count": 33
   },
   "src/test/java/com/hcltech/sample/reactive/webflux/annotation/RecommendedTest.java": {
     "size": 608,
-    "mtime_ns": 1795601658066000000,
-    "indexed_at_ns": 1795679372562219000,
-    "word_count": 33,
-    "hashes": {
-      "src/test/java/com/hcltech/sample/reactive/webflux/annotation/recommendedtest.java": "3ed22ff8a0769a3fe822b4d01a7f49051ac430c7bf09f2662592cae29095b42f"
-    }
+    "mtime_ns": 1795685705395931207,
+    "indexed_at_ns": 1797962474719229000,
+    "word_count": 33
   },
   "src/test/java/com/hcltech/sample/reactive/webflux/ctx/TenantContextHolderTest.java": {
-    "size": 2870,
-    "mtime_ns": 1794815468297849754,
-    "indexed_at_ns": 1795461513216888000,
-    "word_count": 152,
+    "size": 2915,
+    "mtime_ns": 1797794441676000000,
+    "indexed_at_ns": 1797962494320352000,
+    "word_count": 153,
     "hashes": {
-      "src/test/java/com/hcltech/sample/reactive/webflux/ctx/tenantcontextholdertest.java": "30d889e97ffee9a28327365afdc6244192063a23d9b337246f8d343e176a6a9d"
+      "src/test/java/com/hcltech/sample/reactive/webflux/ctx/tenantcontextholdertest.java": "18d7bdcbbb4c1500f6a341e151b085c6ece9fd0011e7fe85935080f846b3fab5"
     }
   },
   "src/test/java/com/hcltech/sample/reactive/webflux/ctx/TenantContextTest.java": {
@@ -301,21 +286,15 @@
   },
   "src/test/java/com/hcltech/sample/reactive/webflux/filter/antipattern/TenantIdentifierFilterTest.java": {
     "size": 6462,
-    "mtime_ns": 1795675750408000000,
-    "indexed_at_ns": 1795679372562504000,
-    "word_count": 303,
-    "hashes": {
-      "src/test/java/com/hcltech/sample/reactive/webflux/filter/antipattern/tenantidentifierfiltertest.java": "10a4f3948c170d48b9db28acb9491aa6f920f80d0e509ccd66959e654414daee"
-    }
+    "mtime_ns": 1795685705396378666,
+    "indexed_at_ns": 1797962474720573000,
+    "word_count": 303
   },
   "src/test/java/com/hcltech/sample/reactive/webflux/filter/recommended/TenantIdentifierFilterTest.java": {
     "size": 7123,
-    "mtime_ns": 1795675810295000000,
-    "indexed_at_ns": 1795679372562839000,
-    "word_count": 326,
-    "hashes": {
-      "src/test/java/com/hcltech/sample/reactive/webflux/filter/recommended/tenantidentifierfiltertest.java": "441d6d729137931487f52c41321a07064db4fc3f221a6504cc3bdd75443c7cd6"
-    }
+    "mtime_ns": 1795685705396772167,
+    "indexed_at_ns": 1797962474721124000,
+    "word_count": 326
   },
   "src/test/java/com/hcltech/sample/reactive/webflux/resource/TenantResourceTest.java": {
     "size": 1630,
@@ -328,20 +307,17 @@
   },
   "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserResourceTest.java": {
     "size": 3197,
-    "mtime_ns": 1795675835189000000,
-    "indexed_at_ns": 1795679372563212000,
-    "word_count": 159,
-    "hashes": {
-      "src/test/java/com/hcltech/sample/reactive/webflux/resource/userresourcetest.java": "2d811e15aafd288a9e33ec9d987e7afc9ddd7e3ae473a2461fef4e9dfdd27451"
-    }
+    "mtime_ns": 1795685705397044542,
+    "indexed_at_ns": 1797962474723796000,
+    "word_count": 159
   },
   "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserResource_IT.java": {
-    "size": 8142,
-    "mtime_ns": 1795678812134000000,
-    "indexed_at_ns": 1795679372563565000,
+    "size": 8125,
+    "mtime_ns": 1797735512835000000,
+    "indexed_at_ns": 1797962494322201000,
     "word_count": 574,
     "hashes": {
-      "src/test/java/com/hcltech/sample/reactive/webflux/resource/userresource_it.java": "1698c84d588529375c2300ca5caba0cafac93b02fdbc616a5c8235f87edba081"
+      "src/test/java/com/hcltech/sample/reactive/webflux/resource/userresource_it.java": "1cdbc2541fc0f76c5c42b116753102c50125c53d6e28380c2d464ffee035c902"
     }
   },
   "src/test/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserServiceImplTest.java": {
@@ -355,74 +331,434 @@
   },
   "src/test/java/com/hcltech/sample/reactive/webflux/service/recommended/UserServiceImplTest.java": {
     "size": 5960,
-    "mtime_ns": 1795677710242000000,
-    "indexed_at_ns": 1795679372564613000,
-    "word_count": 324,
-    "hashes": {
-      "src/test/java/com/hcltech/sample/reactive/webflux/service/recommended/userserviceimpltest.java": "ee06ceaaeaf4d7d7163bcaaaea62fd9dcf9163c1c39f8bc84609402ab677a6f7"
-    }
+    "mtime_ns": 1795685705398133336,
+    "indexed_at_ns": 1797962474727423000,
+    "word_count": 324
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/config/OpenAPIConfig.java": {
     "size": 781,
-    "mtime_ns": 1795617094791000000,
-    "indexed_at_ns": 1795679372557425000,
-    "word_count": 40,
-    "hashes": {
-      "src/main/java/com/hcltech/sample/reactive/webflux/config/openapiconfig.java": "d9c62ad50983d6d21a8f52c938aba522897a891f701695d5ded74a34812e8ff0"
-    }
+    "mtime_ns": 1795685705391771491,
+    "indexed_at_ns": 1797962474695012000,
+    "word_count": 40
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/filter/HeaderResolver.java": {
     "size": 535,
-    "mtime_ns": 1795505615228000000,
-    "indexed_at_ns": 1795679372558083000,
-    "word_count": 38,
-    "hashes": {
-      "src/main/java/com/hcltech/sample/reactive/webflux/filter/headerresolver.java": "d95c23fe911d7f72a869fbdf1e2a46015c49e986c280f22ba3a8cbc27108a5ab"
-    }
+    "mtime_ns": 1795685705392410867,
+    "indexed_at_ns": 1797962474702894000,
+    "word_count": 38
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/filter/policy/TenantIdentifierExclusionPolicy.java": {
     "size": 1155,
-    "mtime_ns": 1795497396319000000,
-    "indexed_at_ns": 1795679372558788000,
-    "word_count": 86,
-    "hashes": {
-      "src/main/java/com/hcltech/sample/reactive/webflux/filter/policy/tenantidentifierexclusionpolicy.java": "d73fd5a433e4fba71b05ab7efea612a582d0ce824001b0d21d7730292499de76"
-    }
+    "mtime_ns": 1796229044585876664,
+    "indexed_at_ns": 1797962474703830000,
+    "word_count": 86
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/TenantServiceImpl.java": {
     "size": 1089,
-    "mtime_ns": 1795613180112000000,
-    "indexed_at_ns": 1795679372560156000,
-    "word_count": 84,
-    "hashes": {
-      "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/tenantserviceimpl.java": "bb08910568f5db4ee1b0b984f98f29d3462bf16ab93e5bbc4ce55a6bdebe87de"
-    }
+    "mtime_ns": 1795685705394229454,
+    "indexed_at_ns": 1797962474713886000,
+    "word_count": 84
   },
   "src/main/java/com/hcltech/sample/reactive/webflux/service/recommended/TenantServiceImpl.java": {
     "size": 1182,
-    "mtime_ns": 1795678038114000000,
-    "indexed_at_ns": 1795679372560904000,
-    "word_count": 73,
-    "hashes": {
-      "src/main/java/com/hcltech/sample/reactive/webflux/service/recommended/tenantserviceimpl.java": "a5446bc83962232a40173bb2fcb288543a012a610b67e59d4f4073509727972b"
-    }
+    "mtime_ns": 1795685705394696371,
+    "indexed_at_ns": 1797962474715876000,
+    "word_count": 73
   },
   "src/test/java/com/hcltech/sample/reactive/webflux/service/antipattern/TenantServiceImplTest.java": {
-    "size": 2454,
-    "mtime_ns": 1795613511475000000,
-    "indexed_at_ns": 1795679372563932000,
-    "word_count": 142,
+    "size": 2924,
+    "mtime_ns": 1795685705397523293,
+    "indexed_at_ns": 1797962494322520000,
+    "word_count": 170,
     "hashes": {
-      "src/test/java/com/hcltech/sample/reactive/webflux/service/antipattern/tenantserviceimpltest.java": "af21ecaa114f0ba147142579cfd6049679c240d27f51c88834da960a4c1fa974"
+      "src/test/java/com/hcltech/sample/reactive/webflux/service/antipattern/tenantserviceimpltest.java": "f89fdaaf5fcea4030bceb9e4b84268edf25b13a7148b4c976ba8568c65bf5cc9"
     }
   },
-  "src/test/java/com/hcltech/sample/reactive/webflux/service/recommended/TenantServiceImpTest.java": {
-    "size": 3394,
-    "mtime_ns": 1795678038111000000,
-    "indexed_at_ns": 1795679372564306000,
-    "word_count": 187,
+  "docs/api-docs.md": {
+    "size": 1371,
+    "mtime_ns": 1797272659384896976,
+    "indexed_at_ns": 1797962495326927000,
+    "word_count": 166,
     "hashes": {
-      "src/test/java/com/hcltech/sample/reactive/webflux/service/recommended/tenantserviceimptest.java": "90f32f50db39d1bed6cf3811950b045c6dba59f2fb42b0f0a2691de66493b3de"
+      "docs/api-docs.md": "e91404c08838837801f934314f2b54d18e536ae2c35f845e51af1b089b77fbc1"
+    }
+  },
+  "docs/backpressure.md": {
+    "size": 12193,
+    "mtime_ns": 1797953834015265527,
+    "indexed_at_ns": 1797962495327517000,
+    "word_count": 1567,
+    "hashes": {
+      "docs/backpressure.md": "14ea9582f4673c6d96fd2685ffdb2cf48dab2a7203ca93ae97aa0b68c5afe111"
+    }
+  },
+  "docs/context-propagation.md": {
+    "size": 3265,
+    "mtime_ns": 1795809689995620632,
+    "indexed_at_ns": 1797962495327952000,
+    "word_count": 333,
+    "hashes": {
+      "docs/context-propagation.md": "5e3f15df6a601fadc6b9552a446875fd52a6e861f61cfa80b7949c72911364b3"
+    }
+  },
+  "docs/imperative-synchronization.md": {
+    "size": 8865,
+    "mtime_ns": 1796205534498045610,
+    "indexed_at_ns": 1797962495328536000,
+    "word_count": 1078,
+    "hashes": {
+      "docs/imperative-synchronization.md": "4dddb82eecfd9623e550398c8824facea356c8cf1eb86ce1af826f4461600db3"
+    }
+  },
+  "docs/package-layout.md": {
+    "size": 7423,
+    "mtime_ns": 1797953842921295032,
+    "indexed_at_ns": 1797962495329135000,
+    "word_count": 764,
+    "hashes": {
+      "docs/package-layout.md": "7c836d0fce5a10bbe24cf3d6ec4e23785101f76dac3a9c657594bab6cf25afd6"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/annotation/ThreadLocalPropagation.java": {
+    "size": 419,
+    "mtime_ns": 1795809690020086112,
+    "indexed_at_ns": 1797962494307497000,
+    "word_count": 20,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/annotation/threadlocalpropagation.java": "7bb1befcb61ff80918e24552a6ce808e927bfddb7693aa5093910a1b0e2f23b1"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/config/ContextPropagationConfig.java": {
+    "size": 717,
+    "mtime_ns": 1795809690020392987,
+    "indexed_at_ns": 1797962494307866000,
+    "word_count": 28,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/config/contextpropagationconfig.java": "c4a2ee00e5be77a67ccc990b49035783d47b6aac4b8a2e56ed360213fce9df13"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/config/ReactorHooksConfig.java": {
+    "size": 441,
+    "mtime_ns": 1795809690020703194,
+    "indexed_at_ns": 1797962494308195000,
+    "word_count": 22,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/config/reactorhooksconfig.java": "0d4c548c89ca05a945774c953937244da2ce3c5c7db9e4d0428e5f89676551e4"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/dto/PaymentRequest.java": {
+    "size": 150,
+    "mtime_ns": 1796205534499239695,
+    "indexed_at_ns": 1797962494308769000,
+    "word_count": 14,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/dto/paymentrequest.java": "25ec680ed37e1149b640012a50c21bf8439df154b459e0f40acfd80f49635fbc"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/dto/PaymentResult.java": {
+    "size": 127,
+    "mtime_ns": 1796205534499557071,
+    "indexed_at_ns": 1797962494309056000,
+    "word_count": 12,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/dto/paymentresult.java": "31803ce8606efcb869ad6c4a5df8805987b8331e655792b5fe5ae56964c4c875"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/dto/S3File.java": {
+    "size": 108,
+    "mtime_ns": 1796729670389000000,
+    "indexed_at_ns": 1797962494309323000,
+    "word_count": 10,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/dto/s3file.java": "bc30332db11d01e08d0117a94193e558df59034d0d153dbe4153573de1f76f3a"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/exception/DataExportException.java": {
+    "size": 301,
+    "mtime_ns": 1797942656096000000,
+    "indexed_at_ns": 1797962494309637000,
+    "word_count": 24,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/exception/dataexportexception.java": "4e635c81ba0300ca02383be199376fd0141d4df7e27c2e2bcc87709cb199d31b"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/exception/EntityNotFoundException.java": {
+    "size": 257,
+    "mtime_ns": 1797943065962000000,
+    "indexed_at_ns": 1797962494309956000,
+    "word_count": 26,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/exception/entitynotfoundexception.java": "674a1d5cdd24ed8a12d819c6c2893cc3faf36bad8f58dd04184bcce1f7267de7"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/exception/FraudulentCardException.java": {
+    "size": 240,
+    "mtime_ns": 1796205534499828572,
+    "indexed_at_ns": 1797962494310246000,
+    "word_count": 20,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/exception/fraudulentcardexception.java": "3b3e0e899af32ac3253d4a3f6fc21ad9d8878e2cb92837a7c6ca42ac7e268c99"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/exception/RepositoryException.java": {
+    "size": 220,
+    "mtime_ns": 1796744111167000000,
+    "indexed_at_ns": 1797962494310515000,
+    "word_count": 18,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/exception/repositoryexception.java": "0bc5be499e9c14b4c838f6b53e47abfe38f43ef99bf6fc676222f8130b993794"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/exception/SanctionedCustomerException.java": {
+    "size": 254,
+    "mtime_ns": 1796205534500664907,
+    "indexed_at_ns": 1797962494310817000,
+    "word_count": 20,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/exception/sanctionedcustomerexception.java": "37a6ecfa6f681c5929944535c72413e0958af50f7a08a8ce4639f61c66722828"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/EntityNotFoundExceptionHandler.java": {
+    "size": 793,
+    "mtime_ns": 1797943262551000000,
+    "indexed_at_ns": 1797962494311087000,
+    "word_count": 34,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/entitynotfoundexceptionhandler.java": "3ab3a6507316639d2a2d2e4b7131799761cfe44e9c645474e786ab88e3bed438"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/PaymentExceptionHandler.java": {
+    "size": 1224,
+    "mtime_ns": 1796205534501257283,
+    "indexed_at_ns": 1797962494311456000,
+    "word_count": 51,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/exception/handler/paymentexceptionhandler.java": "85b6c64bfbbded114edc7e6d0e875e0a1268b22a4ae404a962672a591ff1e3cd"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/helper/FileSystemHelper.java": {
+    "size": 1743,
+    "mtime_ns": 1797740361500000000,
+    "indexed_at_ns": 1797962494312550000,
+    "word_count": 122,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/helper/filesystemhelper.java": "7678bee7e3349aefc452ddb9af46c55ac920f59c953b27769ae9f4a6982604df"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/helper/UserExportHelper.java": {
+    "size": 1484,
+    "mtime_ns": 1797448069042295278,
+    "indexed_at_ns": 1797962494312849000,
+    "word_count": 152,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/helper/userexporthelper.java": "7bbea58358891474c079a7bf90ae23c10c7ed8c66e7d018717f6dd043b4b4095"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/repository/UserExportRepository.java": {
+    "size": 240,
+    "mtime_ns": 1796282522967000000,
+    "indexed_at_ns": 1797962494313299000,
+    "word_count": 14,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/repository/userexportrepository.java": "b34158550952496747f7266d6387d2d016ffc9d418f3c19c2c72b9a531d35d8c"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java": {
+    "size": 2567,
+    "mtime_ns": 1796475023828000000,
+    "indexed_at_ns": 1797962494313695000,
+    "word_count": 154,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/userexportrepositoryimpl.java": "18204feac385f854bfd35fb876e69309a1ec9d8b9fa9636356937bbfb1a5bb10"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/repository/recommended/UserExportRepositoryImpl.java": {
+    "size": 5436,
+    "mtime_ns": 1797520851766000000,
+    "indexed_at_ns": 1797962494313997000,
+    "word_count": 406,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/repository/recommended/userexportrepositoryimpl.java": "eb238a185c2d7067e7777e141515f5e05f69e7a4aaa1eef538403bccdb27d732"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource.java": {
+    "size": 1470,
+    "mtime_ns": 1796730542075000000,
+    "indexed_at_ns": 1797962494314282000,
+    "word_count": 94,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/resource/userexportresource.java": "763f4e097624924ae857cc9d5ae54c6e44459e9cbf7b897c17bec353c167d6ba"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java": {
+    "size": 3592,
+    "mtime_ns": 1796205534502661244,
+    "indexed_at_ns": 1797962494315018000,
+    "word_count": 194,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/paymentresource.java": "d7edbb6fbdfa87e01aebe8b615c4a1976a840347a764cfd48b78ca8541cd8813"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/resource/recommended/PaymentResource.java": {
+    "size": 2068,
+    "mtime_ns": 1796205534503016786,
+    "indexed_at_ns": 1797962494315350000,
+    "word_count": 132,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/resource/recommended/paymentresource.java": "9c1b16d194de5395c1c4ec3c7bbec91d15ec72078a44cea59c6b620bffeaf9f2"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/service/PaymentScreeningService.java": {
+    "size": 238,
+    "mtime_ns": 1796205534503309162,
+    "indexed_at_ns": 1797962494315727000,
+    "word_count": 15,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/service/paymentscreeningservice.java": "0d50a96dc683d329c91eb108c8f1cee76306af6618df0da89b82ca91085bd56f"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/service/PaymentService.java": {
+    "size": 888,
+    "mtime_ns": 1796205534504033580,
+    "indexed_at_ns": 1797962494316082000,
+    "word_count": 84,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/service/paymentservice.java": "ab0abe5eb6082f8bbd44e5c8755c0ea1e9cc73686381b5010ca9b165381e50c9"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/service/S3DummyStorageService.java": {
+    "size": 906,
+    "mtime_ns": 1797788814040000000,
+    "indexed_at_ns": 1797962494316353000,
+    "word_count": 68,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/service/s3dummystorageservice.java": "8c349f2dd95d3f84d0ec38a06457f04ea26e85b1340a88c200c316121fb7c6c8"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/service/UserExportService.java": {
+    "size": 243,
+    "mtime_ns": 1796729732920000000,
+    "indexed_at_ns": 1797962494316656000,
+    "word_count": 14,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/service/userexportservice.java": "a21643a97ea4bb6e9e1cf8578a42ee6f073a3f388f84223466ea7c76a9cab9b8"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/PaymentScreeningServiceImpl.java": {
+    "size": 1566,
+    "mtime_ns": 1796205534504328080,
+    "indexed_at_ns": 1797962494317343000,
+    "word_count": 136,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/paymentscreeningserviceimpl.java": "fe95b04a10fcd367da0ef9b7973bbbf374ef6acdae361c1a606c730504fa0a23"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java": {
+    "size": 4921,
+    "mtime_ns": 1797752645367000000,
+    "indexed_at_ns": 1797962494317687000,
+    "word_count": 257,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/userexportserviceimpl.java": "8526501478b2e3b7932fbaa04ea33806aab9c787f4bc12f537e21530eb0d9168"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/service/recommended/PaymentScreeningServiceImpl.java": {
+    "size": 1935,
+    "mtime_ns": 1796205534504593289,
+    "indexed_at_ns": 1797962494318426000,
+    "word_count": 154,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/service/recommended/paymentscreeningserviceimpl.java": "a7be80fb742d144196fb74126d10874d982df00aa1ab7d17b96369545d22d50b"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/service/recommended/Test.java": {
+    "size": 579,
+    "mtime_ns": 1797962081378000000,
+    "indexed_at_ns": 1797962494318786000,
+    "word_count": 40,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/service/recommended/test.java": "be623f42521fb7790f54640f08e4d5ae6d4623618ff869b1a52a3ebf0054cbae"
+    }
+  },
+  "src/main/java/com/hcltech/sample/reactive/webflux/service/recommended/UserExportServiceImpl.java": {
+    "size": 7850,
+    "mtime_ns": 1797961360794000000,
+    "indexed_at_ns": 1797962494319139000,
+    "word_count": 593,
+    "hashes": {
+      "src/main/java/com/hcltech/sample/reactive/webflux/service/recommended/userexportserviceimpl.java": "8fa02a067fba1310b28b465cb1da5bfcac34f74c46afd1a086938ac600a52d2a"
+    }
+  },
+  "src/test/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImplTest.java": {
+    "size": 6905,
+    "mtime_ns": 1797948818553000000,
+    "indexed_at_ns": 1797962494320697000,
+    "word_count": 348,
+    "hashes": {
+      "src/test/java/com/hcltech/sample/reactive/webflux/repository/antipattern/userexportrepositoryimpltest.java": "bc052e1a45f93e286b485859514982bcb4035aa4b0a725180028a66667e87e21"
+    }
+  },
+  "src/test/java/com/hcltech/sample/reactive/webflux/repository/recommended/UserExportRepositoryImplTest.java": {
+    "size": 7084,
+    "mtime_ns": 1797263240310000000,
+    "indexed_at_ns": 1797962494321158000,
+    "word_count": 365,
+    "hashes": {
+      "src/test/java/com/hcltech/sample/reactive/webflux/repository/recommended/userexportrepositoryimpltest.java": "239ae3156b1cefb3b01e78b57e5b963213d83ad160cd90df2360ee8ac4cee6f9"
+    }
+  },
+  "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_5xxError_IT.java": {
+    "size": 1952,
+    "mtime_ns": 1796881831228000000,
+    "indexed_at_ns": 1797962494321510000,
+    "word_count": 91,
+    "hashes": {
+      "src/test/java/com/hcltech/sample/reactive/webflux/resource/userexportresource_5xxerror_it.java": "3e874995de4811d0a3258ae16ded9f72ef24033bcb48100e9cd843b62c6f1842"
+    }
+  },
+  "src/test/java/com/hcltech/sample/reactive/webflux/resource/UserExportResource_IT.java": {
+    "size": 4112,
+    "mtime_ns": 1797346307957000000,
+    "indexed_at_ns": 1797962494321859000,
+    "word_count": 282,
+    "hashes": {
+      "src/test/java/com/hcltech/sample/reactive/webflux/resource/userexportresource_it.java": "97ffea071a44b93f8c6b0fe2033981b966dc0c685f149ff770d70ad8a3963dfb"
+    }
+  },
+  "src/test/java/com/hcltech/sample/reactive/webflux/service/export/UserExportTestBase.java": {
+    "size": 13019,
+    "mtime_ns": 1797940486628000000,
+    "indexed_at_ns": 1797962494322858000,
+    "word_count": 930,
+    "hashes": {
+      "src/test/java/com/hcltech/sample/reactive/webflux/service/export/userexporttestbase.java": "589574ac835eda29b848f1f93ad73fda89984412116d987ac208ceb76ce6546c"
+    }
+  },
+  "src/test/java/com/hcltech/sample/reactive/webflux/service/export/antipattern/UserExportServiceImplTest.java": {
+    "size": 19591,
+    "mtime_ns": 1797940486616000000,
+    "indexed_at_ns": 1797962494323229000,
+    "word_count": 1038,
+    "hashes": {
+      "src/test/java/com/hcltech/sample/reactive/webflux/service/export/antipattern/userexportserviceimpltest.java": "387945cd08b12e44ad2c4eea145a33503e1718f1e01e548fdc7d7ed5d4570275"
+    }
+  },
+  "src/test/java/com/hcltech/sample/reactive/webflux/service/export/recommended/UserExportServiceImplTest.java": {
+    "size": 15818,
+    "mtime_ns": 1797962362542000000,
+    "indexed_at_ns": 1797962494323629000,
+    "word_count": 729,
+    "hashes": {
+      "src/test/java/com/hcltech/sample/reactive/webflux/service/export/recommended/userexportserviceimpltest.java": "81087751bf902c3f2a817aa5ee04f458abb9da285e0bec1486be50e370f9e162"
+    }
+  },
+  "src/test/java/com/hcltech/sample/reactive/webflux/service/recommended/TenantServiceImplTest.java": {
+    "size": 3705,
+    "mtime_ns": 1795685705397839960,
+    "indexed_at_ns": 1797962494324063000,
+    "word_count": 199,
+    "hashes": {
+      "src/test/java/com/hcltech/sample/reactive/webflux/service/recommended/tenantserviceimpltest.java": "b13131f5d0a26ce1f846b432f83458886949617a97fbdfe2fbe1c00fffd92e28"
     }
   }
 }

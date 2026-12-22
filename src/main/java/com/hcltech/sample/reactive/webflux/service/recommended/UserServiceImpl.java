@@ -43,6 +43,14 @@ public class UserServiceImpl implements UserService {
                 .map(UserDto::from).subscribeOn(userServiceScheduler);
     }
 
+    /**
+     * Ignore, this is for debugging purpose only, to check the total number of users in the database.
+     */
+    @Override
+    public Mono<Long> getUserCount() {
+        return Mono.fromCallable(userRepository::count).subscribeOn(userServiceScheduler);
+    }
+
     private Mono<Long> getTenantIdFromContext() {
         return Mono.deferContextual(ctx -> Mono.justOrEmpty(ctx.<TenantContext>getOrEmpty(TenantContext.class))
                 .map(TenantContext::tenantId)

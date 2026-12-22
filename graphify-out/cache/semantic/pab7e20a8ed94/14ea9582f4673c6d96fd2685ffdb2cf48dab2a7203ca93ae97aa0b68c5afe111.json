@@ -1,0 +1,730 @@
+{
+  "nodes": [
+    {
+      "id": "docs_backpressure",
+      "label": "Backpressure (doc)",
+      "file_type": "document",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_backpressure",
+      "label": "Backpressure (Reactive Streams demand)",
+      "file_type": "rationale",
+      "rationale": "A subscriber calls request(n) and a well-behaved publisher emits no more than that; a publisher that ignores request(n) can run ahead of its consumer and whatever is not taken has to be held somewhere.",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_flux_create_unbounded_buffer",
+      "label": "Flux.create without OverflowStrategy (unbounded buffer)",
+      "file_type": "rationale",
+      "rationale": "Without an OverflowStrategy argument Flux.create buffers rows pushed while downstream has no demand in an unbounded queue; the loop never reads sink.requestedFromDownstream() nor registers sink.onRequest, so memory follows the result size and an OutOfMemoryError is possible with no warning.",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_flux_generate",
+      "label": "Flux.generate (one row per request)",
+      "file_type": "rationale",
+      "rationale": "Flux.generate calls its lambda once per requested element, so the cursor advances only for rows that were asked for; nothing is read ahead and nothing is queued in the source. This, not limitRate, is the memory bound.",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_flux_usingwhen",
+      "label": "Flux.usingWhen",
+      "file_type": "rationale",
+      "rationale": "Ties JDBC cleanup to the end of the stream, whether it completes, fails or is cancelled; releaseResources() closes the ResultSet, statement and connection.",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_limitrate",
+      "label": "limitRate(1000)",
+      "file_type": "rationale",
+      "rationale": "Asks upstream for rows in batches of 1,000, topping up as consumed, instead of an unbounded request. It limits what is requested and matters only if the source honours the request, so it made no difference against the antipattern source.",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_concatmap",
+      "label": "concatMap (one row at a time)",
+      "file_type": "rationale",
+      "rationale": "Handles one row at a time so the shared write buffer is safe, and states the one-at-a-time intent; the flush decision comes from index() instead of a mutable AtomicInteger.",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_flatmap_shared_state",
+      "label": "flatMap assumes the work stays synchronous",
+      "file_type": "rationale",
+      "rationale": "flatMap allows up to 256 concurrent inner publishers but buffer and unflushedRecords are shared and not thread-safe; it only works because each inner Mono finishes inside onNext.",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_user_export_repository_antipattern",
+      "label": "UserExportRepositoryImpl (antipattern)",
+      "file_type": "code",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_user_export_repository_recommended",
+      "label": "UserExportRepositoryImpl (recommended)",
+      "file_type": "code",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_user_cursor",
+      "label": "UserCursor (releaseResources)",
+      "file_type": "code",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_user_export_service_antipattern",
+      "label": "UserExportServiceImpl (antipattern)",
+      "file_type": "code",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_user_export_service_recommended",
+      "label": "UserExportServiceImpl (recommended)",
+      "file_type": "code",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_user_export_resource",
+      "label": "UserExportResource",
+      "file_type": "code",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_s3_dummy_storage_service",
+      "label": "S3DummyStorageService",
+      "file_type": "code",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_s3_file_dto",
+      "label": "S3File (dto)",
+      "file_type": "code",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_file_system_helper",
+      "label": "FileSystemHelper",
+      "file_type": "code",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_user_export_helper",
+      "label": "UserExportHelper",
+      "file_type": "code",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_csv_injection",
+      "label": "CSV injection protection",
+      "file_type": "concept",
+      "rationale": "Fields starting with =, +, -, @, tab or CR get a ' prefix so a spreadsheet does not read them as a formula; records are CRLF-terminated with RFC 4180 quoting.",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_fetch_size",
+      "label": "JDBC fetch size hint (app.jdbc.fetch-size)",
+      "file_type": "concept",
+      "rationale": "setFetchSize is only a hint and drivers differ; the antipattern never calls it, leaving the round-trip row count to the driver default.",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_entity_not_found_exception",
+      "label": "EntityNotFoundException",
+      "file_type": "code",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_entity_not_found_exception_handler",
+      "label": "EntityNotFoundExceptionHandler",
+      "file_type": "code",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_empty_tenant_behavior",
+      "label": "Tenant with no users: profile difference",
+      "file_type": "concept",
+      "rationale": "Not about backpressure: recommended fails with EntityNotFoundException mapped to 404; antipattern has no check, uploads a header-only CSV and answers 201.",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_test_shouldoverfetchusers",
+      "label": "antipattern UserExportRepositoryImplTest#shouldOverFetchUsers",
+      "file_type": "code",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_test_shouldnotoverfetchusers",
+      "label": "recommended UserExportRepositoryImplTest#shouldNotOverFetchUsers",
+      "file_type": "code",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_backpressure_slow_consumer_experiment",
+      "label": "Slow consumer experiment (publishOn, 50 ms per row, 100,000 rows)",
+      "file_type": "concept",
+      "rationale": "After 600 ms the antipattern (with or without limitRate) had fetched all 100,000 rows while 11 were consumed; recommended fetched 12, or about 1,000 with limitRate(1000).",
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "docs_backpressure",
+      "target": "readme_no_backpressure_antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_backpressure",
+      "target": "readme_no_backpressure_antipattern",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_repository_antipattern",
+      "target": "docs_backpressure_flux_create_unbounded_buffer",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_repository_recommended",
+      "target": "docs_backpressure_flux_generate",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_repository_recommended",
+      "target": "docs_backpressure_flux_usingwhen",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_repository_recommended",
+      "target": "docs_backpressure_user_cursor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_repository_recommended",
+      "target": "docs_backpressure_fetch_size",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_repository_antipattern",
+      "target": "docs_package_layout_user_export_repository",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_repository_recommended",
+      "target": "docs_package_layout_user_export_repository",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_repository_antipattern",
+      "target": "docs_package_layout_scheduler_config",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_repository_recommended",
+      "target": "docs_package_layout_scheduler_config",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_antipattern",
+      "target": "docs_package_layout_scheduler_config",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_recommended",
+      "target": "docs_package_layout_scheduler_config",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_antipattern",
+      "target": "docs_backpressure_user_export_repository_antipattern",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_recommended",
+      "target": "docs_backpressure_user_export_repository_recommended",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_antipattern",
+      "target": "docs_backpressure_flatmap_shared_state",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_flatmap_shared_state",
+      "target": "docs_backpressure_concatmap",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_recommended",
+      "target": "docs_backpressure_limitrate",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_recommended",
+      "target": "docs_backpressure_concatmap",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_limitrate",
+      "target": "docs_backpressure_flux_generate",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_recommended",
+      "target": "docs_backpressure_entity_not_found_exception",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_entity_not_found_exception_handler",
+      "target": "docs_backpressure_entity_not_found_exception",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_empty_tenant_behavior",
+      "target": "docs_backpressure_user_export_service_recommended",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_empty_tenant_behavior",
+      "target": "docs_backpressure_user_export_service_antipattern",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_empty_tenant_behavior",
+      "target": "docs_backpressure_entity_not_found_exception_handler",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_antipattern",
+      "target": "docs_backpressure_file_system_helper",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_antipattern",
+      "target": "docs_backpressure_user_export_helper",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_recommended",
+      "target": "docs_backpressure_file_system_helper",
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_recommended",
+      "target": "docs_backpressure_user_export_helper",
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_antipattern",
+      "target": "docs_backpressure_s3_dummy_storage_service",
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_recommended",
+      "target": "docs_backpressure_s3_dummy_storage_service",
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_s3_dummy_storage_service",
+      "target": "docs_backpressure_s3_file_dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_resource",
+      "target": "docs_backpressure_s3_file_dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_helper",
+      "target": "docs_backpressure_csv_injection",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_antipattern",
+      "target": "docs_package_layout_tenant_context_holder",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_user_export_service_recommended",
+      "target": "readme_reactor_context",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_test_shouldoverfetchusers",
+      "target": "docs_backpressure_user_export_repository_antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_test_shouldnotoverfetchusers",
+      "target": "docs_backpressure_user_export_repository_recommended",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_slow_consumer_experiment",
+      "target": "docs_backpressure_user_export_repository_antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_slow_consumer_experiment",
+      "target": "docs_backpressure_user_export_repository_recommended",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_backpressure_slow_consumer_experiment",
+      "target": "docs_backpressure_limitrate",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "backpressure_fix_pipeline",
+      "label": "Demand-driven export pipeline (generate, usingWhen, limitRate, concatMap)",
+      "nodes": [
+        "docs_backpressure_flux_generate",
+        "docs_backpressure_flux_usingwhen",
+        "docs_backpressure_limitrate",
+        "docs_backpressure_concatmap",
+        "docs_backpressure_user_export_repository_recommended"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/backpressure.md"
+    }
+  ]
+}

@@ -57,4 +57,9 @@ public class UserServiceImpl implements UserService {
                 .orElseThrow(() -> new TenantContextMissingException("Tenant context is missing"));
         return Optional.ofNullable(userRepository.findByIdAndTenantId(id, tenantId)).map(UserDto::from).map(Mono::just).orElseGet(Mono::empty);
     }
+
+    @Override
+    public Mono<Long> getUserCount() {
+        return Mono.justOrEmpty(userRepository.count());
+    }
 }

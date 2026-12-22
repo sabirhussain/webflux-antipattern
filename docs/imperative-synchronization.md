@@ -16,54 +16,27 @@ final CountDownLatch latch = new CountDownLatch(2);
 final AtomicReference<Boolean> isScreeningFailed = new AtomicReference<>(false);
 final AtomicReference<Boolean> isAnyScreeningSkipped = new AtomicReference<>(false);
 
-screeningService.
-
-isFraudulent(paymentRequest.cardNumber()).
-
-subscribe(
-        isFraudulent ->{
-        if(isFraudulent){
-        isScreeningFailed.
-
-set(true);
-            }
-                    latch.
-
-countDown();
-        },
-error ->{
-        isAnyScreeningSkipped.
-
-set(true);
-            latch.
-
-countDown();
+screeningService.isFraudulent(paymentRequest.cardNumber())
+    .subscribe(isFraudulent -> {
+        if(isFraudulent) {
+            isScreeningFailed.set(true);
         }
-                );
+        
+        latch.countDown();
+    }, error -> {
+        isAnyScreeningSkipped.set(true);
+        latch.countDown();
+    });
 
 // ... the same for screeningService.isSanctioned(...)
+                
+latch.await(5,TimeUnit.SECONDS);
 
-                latch.
+if(isScreeningFailed.get() || isAnyScreeningSkipped.get()) {
+    return Mono.error(() -> new ResponseStatusException(HttpStatus.UNPROCESSABLE_CONTENT, "Payment request screening failed"));
+}
 
-await(5,TimeUnit.SECONDS);
-
-if(isScreeningFailed.
-
-get() ||isAnyScreeningSkipped.
-
-get()){
-        return Mono.
-
-error(() ->new
-
-ResponseStatusException(HttpStatus.UNPROCESSABLE_CONTENT, "Payment request screening failed"));
-        }
-
-        return paymentService.
-
-processPayment(paymentRequest.cardNumber(),paymentRequest.
-
-amount());
+return paymentService.processPayment(paymentRequest.cardNumber(),paymentRequest.amount());
 ```
 
 Both checks are subscribed by hand inside the handler, then the calling thread waits on the latch.
@@ -108,17 +81,11 @@ After the wait, a set flag returns a `422`; otherwise the payment runs.
 ```java
 return Mono.when(
         screeningService.isFraudulent(paymentRequest.cardNumber()),
-        screeningService.
-
-isSanctioned(paymentRequest.customerId())
-        )
-        .
-
-then(
-        paymentService.processPayment(paymentRequest.cardNumber(),paymentRequest.
-
-amount())
-        );
+        screeningService.isSanctioned(paymentRequest.customerId())
+    )
+    .then(
+        paymentService.processPayment(paymentRequest.cardNumber(),paymentRequest.amount())
+    );
 ```
 
 - Both checks run concurrently under the one subscription of the returned `Mono`. Nothing blocks, and
