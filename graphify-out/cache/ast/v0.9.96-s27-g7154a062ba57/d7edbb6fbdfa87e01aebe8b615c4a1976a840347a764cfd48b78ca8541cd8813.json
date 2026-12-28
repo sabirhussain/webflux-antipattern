@@ -1,0 +1,797 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "label": "PaymentResource.java",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource",
+      "label": "PaymentResource",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L24",
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "restcontroller",
+      "label": "RestController",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java"
+    },
+    {
+      "id": "requestmapping",
+      "label": "RequestMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java"
+    },
+    {
+      "id": "requiredargsconstructor",
+      "label": "RequiredArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java"
+    },
+    {
+      "id": "antipattern",
+      "label": "AntiPattern",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java"
+    },
+    {
+      "id": "slf4j",
+      "label": "Slf4j",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java"
+    },
+    {
+      "id": "paymentscreeningservice",
+      "label": "PaymentScreeningService",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java"
+    },
+    {
+      "id": "paymentservice",
+      "label": "PaymentService",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java"
+    },
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "label": ".processPayment()",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L33",
+      "_java_ret": "Mono",
+      "_callable": true
+    },
+    {
+      "id": "paymentrequest",
+      "label": "PaymentRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java"
+    },
+    {
+      "id": "mono",
+      "label": "Mono",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java"
+    },
+    {
+      "id": "paymentresult",
+      "label": "PaymentResult",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java"
+    },
+    {
+      "id": "operation",
+      "label": "Operation",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java"
+    },
+    {
+      "id": "putmapping",
+      "label": "PutMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "antipattern",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "paymentrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "paymentresult",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "paymentscreeningservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "paymentservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "operation",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "parameter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "requiredargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "slf4j",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "httpstatus",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "putmapping",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "requestbody",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "requestmapping",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "restcontroller",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "responsestatusexception",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "mono",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "countdownlatch",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "timeunit",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "atomicreference",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_java",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource",
+      "target": "restcontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource",
+      "target": "requestmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource",
+      "target": "requiredargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource",
+      "target": "antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource",
+      "target": "slf4j",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource",
+      "target": "paymentscreeningservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L30",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource",
+      "target": "paymentservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "target": "paymentrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "target": "mono",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "target": "paymentresult",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "target": "operation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "target": "putmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "CountDownLatch",
+      "is_member_call": false,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L36",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "AtomicReference",
+      "is_member_call": false,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L37",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "AtomicReference",
+      "is_member_call": false,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L38",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "subscribe",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L40",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "isFraudulent",
+        [
+          "type",
+          "PaymentScreeningService"
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "isFraudulent",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L40",
+      "receiver": "screeningService",
+      "lang": "java",
+      "receiver_type": "PaymentScreeningService"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "cardNumber",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L40",
+      "receiver": "paymentRequest",
+      "lang": "java",
+      "receiver_type": "PaymentRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "warn",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L43",
+      "receiver": "log",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "cardNumber",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L43",
+      "receiver": "paymentRequest",
+      "lang": "java",
+      "receiver_type": "PaymentRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "set",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L44",
+      "receiver": "isScreeningFailed",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "countDown",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L46",
+      "receiver": "latch",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "error",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L49",
+      "receiver": "log",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "cardNumber",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L49",
+      "receiver": "paymentRequest",
+      "lang": "java",
+      "receiver_type": "PaymentRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "set",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L50",
+      "receiver": "isAnyScreeningSkipped",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "countDown",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L51",
+      "receiver": "latch",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "subscribe",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L55",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "isSanctioned",
+        [
+          "type",
+          "PaymentScreeningService"
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "isSanctioned",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L55",
+      "receiver": "screeningService",
+      "lang": "java",
+      "receiver_type": "PaymentScreeningService"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "customerId",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L55",
+      "receiver": "paymentRequest",
+      "lang": "java",
+      "receiver_type": "PaymentRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "warn",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L58",
+      "receiver": "log",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "customerId",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L58",
+      "receiver": "paymentRequest",
+      "lang": "java",
+      "receiver_type": "PaymentRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "set",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L59",
+      "receiver": "isScreeningFailed",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "countDown",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L61",
+      "receiver": "latch",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "error",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L64",
+      "receiver": "log",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "customerId",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L64",
+      "receiver": "paymentRequest",
+      "lang": "java",
+      "receiver_type": "PaymentRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "set",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L65",
+      "receiver": "isAnyScreeningSkipped",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "countDown",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L66",
+      "receiver": "latch",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "await",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L70",
+      "receiver": "latch",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "get",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L72",
+      "receiver": "isScreeningFailed",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "get",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L72",
+      "receiver": "isAnyScreeningSkipped",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "error",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L73",
+      "receiver": "Mono",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "ResponseStatusException",
+      "is_member_call": false,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L73",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "processPayment",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L76",
+      "receiver": "paymentService",
+      "lang": "java",
+      "receiver_type": "PaymentService"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "cardNumber",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L76",
+      "receiver": "paymentRequest",
+      "lang": "java",
+      "receiver_type": "PaymentRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_resource_antipattern_paymentresource_paymentresource_processpayment",
+      "callee": "amount",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "source_location": "L76",
+      "receiver": "paymentRequest",
+      "lang": "java",
+      "receiver_type": "PaymentRequest"
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "PaymentResource",
+      "source_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/resource/antipattern/PaymentResource.java",
+      "fields": {
+        "screeningService": "PaymentScreeningService",
+        "paymentService": "PaymentService"
+      }
+    }
+  ]
+}

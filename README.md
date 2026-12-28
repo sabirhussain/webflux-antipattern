@@ -1,8 +1,9 @@
 # webflux-antipattern
 
 A demo repository that teaches common Spring WebFlux (Project Reactor) antipatterns, chiefly around **multi-tenant
-context propagation**. Each feature is implemented twice - once the wrong way, once the
-recommended way - and a Spring profile (`antipattern` or `recommended`) picks which one runs.
+context propagation**, plus blocking, synchronization and backpressure. Each feature is implemented twice -
+once the wrong way, once the recommended way - and a Spring profile (`antipattern` or `recommended`) picks
+which one runs.
 
 The core lesson: WebFlux work hops between threads (`subscribeOn`, thread pools, event-loop workers),
 so per-thread state such as a `ThreadLocal` cannot reliably carry request-scoped data (here, the
@@ -12,7 +13,7 @@ current tenant). Reactor's `Context` can, because it travels with the subscripti
 
 Each antipattern lives in an `antipattern` package and has a fix in the matching `recommended`
 package. Each is reproduced by a test, except part (c) of antipattern 4 and antipattern 5. The
-tests named below are in `src/test/.../service/antipattern/`.
+tests named below are in `src/test/.../{service,repository}/antipattern/`.
 
 1. **`ThreadLocal` for request-scoped state.** The antipattern `TenantIdentifierFilter` stores the
    tenant in a `ThreadLocal`/`InheritableThreadLocal`. After a thread hop (`subscribeOn`, a pooled
@@ -41,6 +42,12 @@ tests named below are in `src/test/.../service/antipattern/`.
    needs its own flag and countdown; and a check that never signals lets the payment through once the
    timeout passes.
    Not covered by a test; see [Imperative synchronization](docs/imperative-synchronization.md).
+6. **Ignoring demand (no backpressure).** The antipattern `repository.antipattern.UserExportRepositoryImpl`
+   feeds `POST /users/export` with `Flux.create(...)` and reads the whole `ResultSet` however few rows the
+   consumer has asked for. The default overflow strategy parks the surplus in an unbounded queue, so memory
+   follows the size of the result, not a limit you chose. The demo data is too small to hurt over HTTP; see
+   [Backpressure](docs/backpressure.md).
+   Test: [`UserExportRepositoryImplTest#shouldOverFetchUsers`](src/test/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImplTest.java)
 
 Read the test names and comments alongside the production code for the full explanation of *why*
 each antipattern is wrong - the tests double as executable documentation.
@@ -52,10 +59,14 @@ each antipattern is wrong - the tests double as executable documentation.
 - **4:** defer the call with `Mono.fromCallable(...)` and run it on a scheduler with `subscribeOn(...)`.
 - **5:** compose the checks with `Mono.when(...)` and chain the payment with `.then(...)`, so
   nothing blocks and the first failing check aborts the request.
+- **6:** build the source with `Flux.generate(...)` (one row per `request(n)`), release the JDBC resources
+  with `Flux.usingWhen(...)`, pass demand upstream in batches with `limitRate(...)`, and write the rows with
+  `concatMap(...)`.
 
 The `recommended` tests show the fixes hold, for example
-`service/recommended/UserServiceImplTest#shouldNotLeakTenantAcrossReusedWorkerThread` and
-`service/recommended/TenantServiceImplTest#shouldNotCallRepositoryIfNotSubscribed`.
+`service/recommended/UserServiceImplTest#shouldNotLeakTenantAcrossReusedWorkerThread`,
+`service/recommended/TenantServiceImplTest#shouldNotCallRepositoryIfNotSubscribed` and
+`repository/recommended/UserExportRepositoryImplTest#shouldNotOverFetchUsers`.
 Antipatterns 1 and 2 can also be watched over real HTTP:
 see [Demonstrate antipattern command](#demonstrate-antipattern-command).
 
@@ -68,7 +79,9 @@ Requests need an `X-Tenant-ID` header holding a numeric tenant id, for example
 `curl -H 'X-Tenant-ID: 1' localhost:8080/users`. Paths in `TenantIdentifierExclusionPolicy` do not:
 `/tenants`, `/actuator/health`, `/v3/api-docs`, and Swagger UI at `/swagger-ui.html`. A missing, blank
 or non-numeric header gets `400 Bad Request`; `GET /users/{id}` gets `404 Not Found` if the tenant has
-no such user.
+no such user. `POST /users/export` gets `404 Not Found` under the `recommended` profile if the tenant has
+no users; the `antipattern` profile uploads a header-only CSV and answers `201`. See
+[Backpressure](docs/backpressure.md).
 
 ## Demonstrate antipattern command
 
@@ -135,3 +148,4 @@ $ ./mvnw verify -Pintegration-tests
 
 - [Package layout](docs/package-layout.md)
 - [API docs and Swagger UI](docs/api-docs.md)
+- [Backpressure](docs/backpressure.md)

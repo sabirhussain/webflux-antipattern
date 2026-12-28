@@ -17,6 +17,7 @@ class TenantContextHolderTest {
 
     @Test
     void shouldReturnsNullWhenNoContextIsSet() {
+        TenantContextHolder.removeContext();
         assertNull(TenantContextHolder.getContext());
     }
 

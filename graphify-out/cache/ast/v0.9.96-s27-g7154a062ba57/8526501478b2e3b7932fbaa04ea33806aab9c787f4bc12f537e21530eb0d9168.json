@@ -1,0 +1,1155 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "label": "UserExportServiceImpl.java",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl",
+      "label": "UserExportServiceImpl",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L29",
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "userexportservice",
+      "label": "UserExportService",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "service",
+      "label": "Service",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java"
+    },
+    {
+      "id": "requiredargsconstructor",
+      "label": "RequiredArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java"
+    },
+    {
+      "id": "antipattern",
+      "label": "AntiPattern",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java"
+    },
+    {
+      "id": "slf4j",
+      "label": "Slf4j",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java"
+    },
+    {
+      "id": "userexportrepository",
+      "label": "UserExportRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java"
+    },
+    {
+      "id": "s3dummystorageservice",
+      "label": "S3DummyStorageService",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java"
+    },
+    {
+      "id": "filesystemhelper",
+      "label": "FileSystemHelper",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java"
+    },
+    {
+      "id": "userexporthelper",
+      "label": "UserExportHelper",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java"
+    },
+    {
+      "id": "scheduler",
+      "label": "Scheduler",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java"
+    },
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "label": ".exportUsersAsCsv()",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L45",
+      "_java_ret": "Mono",
+      "_callable": true
+    },
+    {
+      "id": "mono",
+      "label": "Mono",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java"
+    },
+    {
+      "id": "s3file",
+      "label": "S3File",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java"
+    },
+    {
+      "id": "override",
+      "label": "Override",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java"
+    },
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "label": ".writeUsersToCsvFile()",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L57",
+      "_java_ret": "Mono",
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "antipattern",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "tenantcontext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "tenantcontextholder",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "s3file",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "userdto",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "tenantcontextmissingexception",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "filesystemhelper",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "userexporthelper",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "userexportrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "s3dummystorageservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "userexportservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "nonnull",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "requiredargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "slf4j",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "service",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "exceptions",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "mono",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "scheduler",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "ioexception",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "bytebuffer",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "filechannel",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "path",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "standardopenoption",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "atomicinteger",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_java",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl",
+      "target": "userexportservice",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl",
+      "target": "service",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl",
+      "target": "requiredargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl",
+      "target": "antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl",
+      "target": "slf4j",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl",
+      "target": "userexportrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl",
+      "target": "s3dummystorageservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L40",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl",
+      "target": "filesystemhelper",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L41",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl",
+      "target": "userexporthelper",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L42",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl",
+      "target": "scheduler",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L43",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L45",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "target": "mono",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L45",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "target": "s3file",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L45",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "target": "override",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L45",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L57",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "target": "mono",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L57",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L51",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "subscribeOn",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "flatMap",
+        [
+          "call",
+          "doOnNext",
+          [
+            "call",
+            "map",
+            [
+              "call",
+              "switchIfEmpty",
+              [
+                "call",
+                "defer",
+                [
+                  "type",
+                  "Mono"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "flatMap",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "doOnNext",
+        [
+          "call",
+          "map",
+          [
+            "call",
+            "switchIfEmpty",
+            [
+              "call",
+              "defer",
+              [
+                "type",
+                "Mono"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "doOnNext",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "map",
+        [
+          "call",
+          "switchIfEmpty",
+          [
+            "call",
+            "defer",
+            [
+              "type",
+              "Mono"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "map",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "switchIfEmpty",
+        [
+          "call",
+          "defer",
+          [
+            "type",
+            "Mono"
+          ]
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "switchIfEmpty",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "defer",
+        [
+          "type",
+          "Mono"
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "defer",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L47",
+      "receiver": "Mono",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "justOrEmpty",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L47",
+      "receiver": "Mono",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "getContext",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L47",
+      "receiver": "TenantContextHolder",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "error",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L48",
+      "receiver": "Mono",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "TenantContextMissingException",
+      "is_member_call": false,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L48",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "info",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L49",
+      "receiver": "log",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "switchIfEmpty",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "flatMap",
+        [
+          "call",
+          "getTemporaryFilePath",
+          [
+            "type",
+            "FileSystemHelper"
+          ]
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "flatMap",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "getTemporaryFilePath",
+        [
+          "type",
+          "FileSystemHelper"
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "getTemporaryFilePath",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L50",
+      "receiver": "fileSystemHelper",
+      "lang": "java",
+      "receiver_type": "FileSystemHelper"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "then",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L51",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "writeUsersToCsvFile",
+        null
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "defer",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L52",
+      "receiver": "Mono",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "uploadFile",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L52",
+      "receiver": "storageService",
+      "lang": "java",
+      "receiver_type": "S3DummyStorageService"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "error",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L53",
+      "receiver": "Mono",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_exportusersascsv",
+      "callee": "IllegalStateException",
+      "is_member_call": false,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L53",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "using",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L58",
+      "receiver": "Mono",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "open",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L58",
+      "receiver": "FileChannel",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "allocateDirect",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L61",
+      "receiver": "ByteBuffer",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "writeLine",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L62",
+      "receiver": "fileSystemHelper",
+      "lang": "java",
+      "receiver_type": "FileSystemHelper"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "AtomicInteger",
+      "is_member_call": false,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L63",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "then",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L65",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "then",
+        [
+          "call",
+          "flatMap",
+          [
+            "call",
+            "map",
+            [
+              "call",
+              "findAllByTenantId",
+              [
+                "type",
+                "UserExportRepository"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "then",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L65",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "flatMap",
+        [
+          "call",
+          "map",
+          [
+            "call",
+            "findAllByTenantId",
+            [
+              "type",
+              "UserExportRepository"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "flatMap",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L65",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "map",
+        [
+          "call",
+          "findAllByTenantId",
+          [
+            "type",
+            "UserExportRepository"
+          ]
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "map",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L65",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "findAllByTenantId",
+        [
+          "type",
+          "UserExportRepository"
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "findAllByTenantId",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L65",
+      "receiver": "userExportRepository",
+      "lang": "java",
+      "receiver_type": "UserExportRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "fromCallable",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L66",
+      "receiver": "Mono",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "writeLine",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L67",
+      "receiver": "fileSystemHelper",
+      "lang": "java",
+      "receiver_type": "FileSystemHelper"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "toCsv",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L67",
+      "receiver": "userExportHelper",
+      "lang": "java",
+      "receiver_type": "UserExportHelper"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "incrementAndGet",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L68",
+      "receiver": "unflushedRecords",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "flushBuffer",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L71",
+      "receiver": "fileSystemHelper",
+      "lang": "java",
+      "receiver_type": "FileSystemHelper"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "force",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L72",
+      "receiver": "channel",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "set",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L73",
+      "receiver": "unflushedRecords",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "fromCallable",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L77",
+      "receiver": "Mono",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "flushBuffer",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L78",
+      "receiver": "fileSystemHelper",
+      "lang": "java",
+      "receiver_type": "FileSystemHelper"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "force",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L79",
+      "receiver": "channel",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "info",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L80",
+      "receiver": "log",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "toAbsolutePath",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L80",
+      "receiver": "tempFilePath",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "error",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L84",
+      "receiver": "Mono",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "close",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L89",
+      "receiver": "channel",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_service_antipattern_userexportserviceimpl_userexportserviceimpl_writeuserstocsvfile",
+      "callee": "propagate",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "source_location": "L91",
+      "receiver": "Exceptions",
+      "lang": "java",
+      "receiver_unbound": true
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "UserExportServiceImpl",
+      "source_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/service/antipattern/UserExportServiceImpl.java",
+      "fields": {
+        "userExportRepository": "UserExportRepository",
+        "storageService": "S3DummyStorageService",
+        "fileSystemHelper": "FileSystemHelper",
+        "userExportHelper": "UserExportHelper",
+        "userExportServiceScheduler": "Scheduler"
+      }
+    }
+  ]
+}

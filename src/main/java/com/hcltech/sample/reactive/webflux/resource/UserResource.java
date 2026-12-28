@@ -37,4 +37,12 @@ public final class UserResource {
          */
         //return userService.getUser(userId).switchIfEmpty(Mono.error(new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found for ID: " + userId)));
     }
+
+    /**
+     * Ignore, this is for debugging purpose only, to check the total number of users in the database.
+     */
+    @GetMapping("/count")
+    public Mono<Long> getUserCount() {
+        return userService.getUserCount();
+    }
 }

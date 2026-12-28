@@ -46,3 +46,13 @@ INSERT INTO users (tenant_id, username, email, created_at, updated_at) VALUES
     (14, 'hannah14', 'hannah14@tenant14.example.com', TIMESTAMP WITH TIME ZONE '2024-04-01 09:27:00+00', TIMESTAMP WITH TIME ZONE '2024-04-01 09:27:00+00'),
     (15, 'isaac15', 'isaac15@tenant15.example.com', TIMESTAMP WITH TIME ZONE '2024-05-02 09:28:00+00', TIMESTAMP WITH TIME ZONE '2024-05-02 09:28:00+00'),
     (15, 'julia15', 'julia15@tenant15.example.com', TIMESTAMP WITH TIME ZONE '2024-06-03 09:29:00+00', TIMESTAMP WITH TIME ZONE '2024-06-03 09:29:00+00');
+
+-- Randomly generate additional users for each tenant to simulate a larger dataset
+INSERT INTO users (tenant_id, username, email, created_at, updated_at)
+SELECT
+    MOD(x - 1, 15) + 1,
+    'user' || x,
+    'user' || x || '@example.com',
+    CURRENT_TIMESTAMP(),
+    CURRENT_TIMESTAMP()
+FROM SYSTEM_RANGE(1, 2000);

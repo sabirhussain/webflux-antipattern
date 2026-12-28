@@ -1,0 +1,154 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_config_reactorhooksconfig_java",
+      "label": "ReactorHooksConfig.java",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/config/ReactorHooksConfig.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_config_reactorhooksconfig_reactorhooksconfig",
+      "label": "ReactorHooksConfig",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/config/ReactorHooksConfig.java",
+      "source_location": "L8",
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "configuration",
+      "label": "Configuration",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/config/ReactorHooksConfig.java"
+    },
+    {
+      "id": "threadlocalpropagation",
+      "label": "ThreadLocalPropagation",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/config/ReactorHooksConfig.java"
+    },
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_config_reactorhooksconfig_reactorhooksconfig_enablehooks",
+      "label": ".enableHooks()",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/config/ReactorHooksConfig.java",
+      "source_location": "L12",
+      "_callable": true
+    },
+    {
+      "id": "postconstruct",
+      "label": "PostConstruct",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/config/ReactorHooksConfig.java"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_config_reactorhooksconfig_java",
+      "target": "threadlocalpropagation",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/config/ReactorHooksConfig.java",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_config_reactorhooksconfig_java",
+      "target": "postconstruct",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/config/ReactorHooksConfig.java",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_config_reactorhooksconfig_java",
+      "target": "configuration",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/config/ReactorHooksConfig.java",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_config_reactorhooksconfig_java",
+      "target": "hooks",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/config/ReactorHooksConfig.java",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_config_reactorhooksconfig_java",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_config_reactorhooksconfig_reactorhooksconfig",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/config/ReactorHooksConfig.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_config_reactorhooksconfig_reactorhooksconfig",
+      "target": "configuration",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/config/ReactorHooksConfig.java",
+      "source_location": "L8",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_config_reactorhooksconfig_reactorhooksconfig",
+      "target": "threadlocalpropagation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/config/ReactorHooksConfig.java",
+      "source_location": "L8",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_config_reactorhooksconfig_reactorhooksconfig",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_config_reactorhooksconfig_reactorhooksconfig_enablehooks",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/config/ReactorHooksConfig.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_config_reactorhooksconfig_reactorhooksconfig_enablehooks",
+      "target": "postconstruct",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/config/ReactorHooksConfig.java",
+      "source_location": "L12",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_config_reactorhooksconfig_reactorhooksconfig_enablehooks",
+      "callee": "enableAutomaticContextPropagation",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/config/ReactorHooksConfig.java",
+      "source_location": "L14",
+      "receiver": "Hooks",
+      "lang": "java",
+      "receiver_unbound": true
+    }
+  ]
+}

@@ -58,7 +58,7 @@ class UserResource_IT {
         assertThat(users)
                 .isNotNull()
                 .extracting(UserDto::username)
-                .containsExactlyInAnyOrder("alice1", "bob1");
+                .contains("alice1", "bob1");
         assertThat(users).allMatch(user -> user.tenantId() == 1L);
     }
 

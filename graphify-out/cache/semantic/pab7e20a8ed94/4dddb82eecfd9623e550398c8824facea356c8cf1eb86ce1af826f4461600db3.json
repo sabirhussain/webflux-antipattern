@@ -1,0 +1,398 @@
+{
+  "nodes": [
+    {
+      "id": "docs_imperative_synchronization",
+      "label": "Imperative synchronization (doc)",
+      "file_type": "document",
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_imperative_synchronization_payment_resource_antipattern",
+      "label": "PaymentResource (antipattern)",
+      "file_type": "code",
+      "rationale": "Blocks the caller's event-loop thread, cannot short-circuit or cancel the slower check, fails open on silence, hand-rolls flag bookkeeping, is eager and detached from the returned Mono's Context and cancellation, and leaks InterruptedException into the controller signature.",
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_imperative_synchronization_payment_resource_recommended",
+      "label": "PaymentResource (recommended)",
+      "file_type": "code",
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_imperative_synchronization_countdownlatch_blocking",
+      "label": "CountDownLatch and AtomicReference coordination",
+      "file_type": "rationale",
+      "rationale": "latch.await parks the event-loop thread for the slower check (about 1s, at most 5s); its boolean result is ignored so a silent check lets the payment through after the timeout; outcomes are collapsed into one 422 message.",
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_imperative_synchronization_mono_when",
+      "label": "Mono.when(...).then(...)",
+      "file_type": "rationale",
+      "rationale": "Both checks run concurrently under the one subscription of the returned Mono; nothing blocks or starts until the framework subscribes; the first failure aborts the request and cancels the other check; the payment Mono is built eagerly but lazy so it runs only after both checks complete.",
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_imperative_synchronization_timeout_fail_closed",
+      "label": "timeout(...) fails closed",
+      "file_type": "rationale",
+      "rationale": "The declarative counterpart of latch.await(5, ...): a TimeoutException cancels both checks and the payment does not run, instead of the payment going ahead.",
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_imperative_synchronization_payment_screening_service",
+      "label": "PaymentScreeningService (Mono<Boolean> contract)",
+      "file_type": "code",
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_imperative_synchronization_payment_screening_service_antipattern",
+      "label": "PaymentScreeningServiceImpl (antipattern)",
+      "file_type": "code",
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_imperative_synchronization_payment_screening_service_recommended",
+      "label": "PaymentScreeningServiceImpl (recommended)",
+      "file_type": "code",
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_imperative_synchronization_payment_service",
+      "label": "PaymentService",
+      "file_type": "code",
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_imperative_synchronization_payment_exception_handler",
+      "label": "PaymentExceptionHandler",
+      "file_type": "code",
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_imperative_synchronization_fraudulent_card_exception",
+      "label": "FraudulentCardException",
+      "file_type": "code",
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_imperative_synchronization_sanctioned_customer_exception",
+      "label": "SanctionedCustomerException",
+      "file_type": "code",
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_imperative_synchronization_payment_request",
+      "label": "PaymentRequest (dto)",
+      "file_type": "code",
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_imperative_synchronization_payment_result",
+      "label": "PaymentResult (dto)",
+      "file_type": "code",
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_imperative_synchronization_blocked_event_loop_experiment",
+      "label": "Blocked event loop experiment (ioWorkerCount=1)",
+      "file_type": "concept",
+      "rationale": "With a single Reactor Netty event loop and three concurrent requests, antipattern handlers queue behind the blocked loop (about 3s, 3s, 4s) while recommended takes about 2s each.",
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "docs_imperative_synchronization",
+      "target": "readme_imperative_synchronization_antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_payment_resource_antipattern",
+      "target": "docs_imperative_synchronization_countdownlatch_blocking",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_payment_resource_antipattern",
+      "target": "docs_imperative_synchronization_payment_screening_service",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_payment_resource_antipattern",
+      "target": "docs_imperative_synchronization_payment_service",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_payment_resource_antipattern",
+      "target": "docs_imperative_synchronization_payment_request",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_payment_resource_antipattern",
+      "target": "readme_eager_evaluation_antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_payment_resource_recommended",
+      "target": "docs_imperative_synchronization_mono_when",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_payment_resource_recommended",
+      "target": "docs_imperative_synchronization_payment_screening_service",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_payment_resource_recommended",
+      "target": "docs_imperative_synchronization_payment_service",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_payment_resource_recommended",
+      "target": "docs_imperative_synchronization_payment_request",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_payment_screening_service_antipattern",
+      "target": "docs_imperative_synchronization_payment_screening_service",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_payment_screening_service_recommended",
+      "target": "docs_imperative_synchronization_payment_screening_service",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_payment_screening_service_recommended",
+      "target": "docs_imperative_synchronization_fraudulent_card_exception",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_payment_screening_service_recommended",
+      "target": "docs_imperative_synchronization_sanctioned_customer_exception",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_payment_exception_handler",
+      "target": "docs_imperative_synchronization_fraudulent_card_exception",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_payment_exception_handler",
+      "target": "docs_imperative_synchronization_sanctioned_customer_exception",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_payment_result",
+      "target": "docs_imperative_synchronization_payment_request",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_timeout_fail_closed",
+      "target": "docs_imperative_synchronization_countdownlatch_blocking",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_timeout_fail_closed",
+      "target": "docs_imperative_synchronization_mono_when",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_blocked_event_loop_experiment",
+      "target": "docs_imperative_synchronization_payment_resource_antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_imperative_synchronization_blocked_event_loop_experiment",
+      "target": "docs_imperative_synchronization_payment_resource_recommended",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/imperative-synchronization.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

@@ -10,9 +10,9 @@ from the controllers, under both profiles:
 
 Both are in `TenantIdentifierExclusionPolicy`, so they open without an `X-Tenant-ID` header.
 
-`/users` and `/users/{userId}` do need that header, so `config.OpenAPIConfig` declares it once as a
-reusable parameter named `TenantHeader` (required, `in: header`, example `1`), and `UserResource`
-references it on each operation:
+`/users`, `/users/{userId}` and `POST /users/export` do need that header, so `config.OpenAPIConfig`
+declares it once as a reusable parameter named `TenantHeader` (required, `in: header`, example `1`), and
+`UserResource` and `UserExportResource` reference it on each operation:
 
 ```java
 @Operation(parameters = {@Parameter(ref = "#/components/parameters/TenantHeader")})

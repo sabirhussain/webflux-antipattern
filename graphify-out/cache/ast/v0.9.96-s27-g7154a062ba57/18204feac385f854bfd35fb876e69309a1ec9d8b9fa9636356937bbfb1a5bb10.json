@@ -1,0 +1,721 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_java",
+      "label": "UserExportRepositoryImpl.java",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl",
+      "label": "UserExportRepositoryImpl",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L18",
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "userexportrepository",
+      "label": "UserExportRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "repository",
+      "label": "Repository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java"
+    },
+    {
+      "id": "antipattern",
+      "label": "AntiPattern",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java"
+    },
+    {
+      "id": "requiredargsconstructor",
+      "label": "RequiredArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java"
+    },
+    {
+      "id": "slf4j",
+      "label": "Slf4j",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java"
+    },
+    {
+      "id": "datasource",
+      "label": "DataSource",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java"
+    },
+    {
+      "id": "scheduler",
+      "label": "Scheduler",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java"
+    },
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "label": ".findAllByTenantId()",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L27",
+      "_java_ret": "Flux",
+      "_callable": true
+    },
+    {
+      "id": "flux",
+      "label": "Flux",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java"
+    },
+    {
+      "id": "user",
+      "label": "User",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java"
+    },
+    {
+      "id": "override",
+      "label": "Override",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java"
+    },
+    {
+      "id": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_closequietly",
+      "label": ".closeQuietly()",
+      "file_type": "code",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L62",
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_java",
+      "target": "antipattern",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_java",
+      "target": "user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_java",
+      "target": "userexportrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_java",
+      "target": "requiredargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_java",
+      "target": "slf4j",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_java",
+      "target": "repository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_java",
+      "target": "flux",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_java",
+      "target": "scheduler",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_java",
+      "target": "datasource",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_java",
+      "target": "connection",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_java",
+      "target": "preparedstatement",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_java",
+      "target": "resultset",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_java",
+      "target": "sqlexception",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_java",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl",
+      "target": "userexportrepository",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl",
+      "target": "repository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl",
+      "target": "antipattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl",
+      "target": "requiredargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl",
+      "target": "slf4j",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl",
+      "target": "datasource",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl",
+      "target": "scheduler",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L25",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "target": "flux",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "target": "override",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_closequietly",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L62",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "target": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_closequietly",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L55",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "subscribeOn",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L29",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "create",
+        [
+          "type",
+          "Flux"
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "create",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L29",
+      "receiver": "Flux",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "getConnection",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L35",
+      "receiver": "dataSource",
+      "lang": "java",
+      "receiver_type": "DataSource"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "prepareStatement",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L36",
+      "receiver": "conn",
+      "lang": "java",
+      "receiver_type": "Connection"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "setLong",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L37",
+      "receiver": "ps",
+      "lang": "java",
+      "receiver_type": "PreparedStatement"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "executeQuery",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L38",
+      "receiver": "ps",
+      "lang": "java",
+      "receiver_type": "PreparedStatement"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "isCancelled",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L40",
+      "receiver": "sink",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "next",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L40",
+      "receiver": "rs",
+      "lang": "java",
+      "receiver_type": "ResultSet"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "User",
+      "is_member_call": false,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L41",
+      "receiver": null,
+      "via_stub": true,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "setId",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L42",
+      "receiver": "user",
+      "lang": "java",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "getLong",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L42",
+      "receiver": "rs",
+      "lang": "java",
+      "receiver_type": "ResultSet"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "setTenantId",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L43",
+      "receiver": "user",
+      "lang": "java",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "getLong",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L43",
+      "receiver": "rs",
+      "lang": "java",
+      "receiver_type": "ResultSet"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "setUsername",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L44",
+      "receiver": "user",
+      "lang": "java",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "getString",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L44",
+      "receiver": "rs",
+      "lang": "java",
+      "receiver_type": "ResultSet"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "setEmail",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L45",
+      "receiver": "user",
+      "lang": "java",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "getString",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L45",
+      "receiver": "rs",
+      "lang": "java",
+      "receiver_type": "ResultSet"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "setCreatedAt",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L46",
+      "receiver": "user",
+      "lang": "java",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "toInstant",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L46",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "getTimestamp",
+        [
+          "type",
+          "ResultSet"
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "getTimestamp",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L46",
+      "receiver": "rs",
+      "lang": "java",
+      "receiver_type": "ResultSet"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "setUpdatedAt",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L47",
+      "receiver": "user",
+      "lang": "java",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "toInstant",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "java_receiver_chain": [
+        "call",
+        "getTimestamp",
+        [
+          "type",
+          "ResultSet"
+        ]
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "getTimestamp",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L47",
+      "receiver": "rs",
+      "lang": "java",
+      "receiver_type": "ResultSet"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "next",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L48",
+      "receiver": "sink",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "complete",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L50",
+      "receiver": "sink",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "error",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L52",
+      "receiver": "log",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "getMessage",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L52",
+      "receiver": "ex",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_findallbytenantid",
+      "callee": "error",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L53",
+      "receiver": "sink",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_closequietly",
+      "callee": "close",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L65",
+      "receiver": "resource",
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_closequietly",
+      "callee": "warn",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L67",
+      "receiver": "log",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_src_main_java_com_hcltech_sample_reactive_webflux_repository_antipattern_userexportrepositoryimpl_userexportrepositoryimpl_closequietly",
+      "callee": "getLocalizedMessage",
+      "is_member_call": true,
+      "source_file": "src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "source_location": "L67",
+      "receiver": "ex",
+      "lang": "java"
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "UserExportRepositoryImpl",
+      "source_file": "$graphify-root$/src/main/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImpl.java",
+      "fields": {
+        "dataSource": "DataSource",
+        "userExportServiceScheduler": "Scheduler"
+      }
+    }
+  ]
+}
