@@ -5,6 +5,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Mono;
+import reactor.core.scheduler.Schedulers;
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -23,7 +24,7 @@ public class FileSystemHelper {
             Path tempFilePath = Path.of(tempDir).resolve(targetFileName).normalize();
             Files.createDirectories(tempFilePath.getParent());
             return tempFilePath;
-        });
+        }).subscribeOn(Schedulers.boundedElastic());
     }
 
     public void writeLine(@NonNull FileChannel channel, @NonNull ByteBuffer buffer, @NonNull String line) throws IOException {
