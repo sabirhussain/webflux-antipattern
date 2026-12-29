@@ -13,7 +13,7 @@ filters run at `@Order(Ordered.HIGHEST_PRECEDENCE)`, read the `X-Tenant-ID` head
 | `resource.{antipattern,recommended}.PaymentResource`            | Blocks on a `CountDownLatch` until both checks finish; see [antipattern 5](imperative-synchronization.md). | `Mono.when(...)` over both checks, then `.then(...)` the payment; nothing blocks.                            |
 | `service.{antipattern,recommended}.PaymentScreeningServiceImpl` | A positive result is a `true` value that the caller has to inspect.                                        | A positive result is an error: `FraudulentCardException` or `SanctionedCustomerException`.                   |
 | `repository.{antipattern,recommended}.UserExportRepositoryImpl` | `Flux.create` pushes every row whatever the demand; see [antipattern 6](backpressure.md).                  | `Flux.usingWhen` over `Flux.generate`: one row per request, JDBC cleanup on complete, error or cancel.       |
-| `service.{antipattern,recommended}.UserExportServiceImpl`       | Reads the tenant from the `ThreadLocal`; consumes the unbounded source with `flatMap`.                     | Reads the tenant from the Reactor `Context`; `limitRate(1000)`, then `concatMap` one row at a time.          |
+| `service.{antipattern,recommended}.UserExportServiceImpl`       | Reads the tenant from the `ThreadLocal`; consumes the unbounded source with `flatMap`.                     | Reads the tenant from the Reactor `Context`; `concatMap` one row at a time.                                  |
 
 Shared classes:
 

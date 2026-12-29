@@ -60,8 +60,7 @@ each antipattern is wrong - the tests double as executable documentation.
 - **5:** compose the checks with `Mono.when(...)` and chain the payment with `.then(...)`, so
   nothing blocks and the first failing check aborts the request.
 - **6:** build the source with `Flux.generate(...)` (one row per `request(n)`), release the JDBC resources
-  with `Flux.usingWhen(...)`, pass demand upstream in batches with `limitRate(...)`, and write the rows with
-  `concatMap(...)`.
+  with `Flux.usingWhen(...)`, and write the rows with `concatMap(...)`.
 
 The `recommended` tests show the fixes hold, for example
 `service/recommended/UserServiceImplTest#shouldNotLeakTenantAcrossReusedWorkerThread`,
