@@ -5,6 +5,7 @@ import lombok.NonNull;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
+import reactor.core.scheduler.Schedulers;
 
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -24,6 +25,6 @@ public class S3DummyStorageService {
             }
 
             return new S3File("s3://dummy-bucket/" + fileName, "dummy-checksum");
-        }));
+        })).subscribeOn(Schedulers.boundedElastic());
     }
 }

@@ -58,7 +58,7 @@ The loop's only check is for cancellation. The consumer's `request(n)` never rea
 3. **The demo hides it over HTTP.** The service's `flatMap` runs each `Mono.fromCallable` on the producer's
    own thread, so a row is written to the file before the next one is read and the queue stays empty. A
    tenant also has only about 136 rows, below the 1,000-row flush interval. The flaw is latent: it shows
-   as soon as the consumer is slower than the producer and runs on another thread (a `publishOn`, a remote
+   as soon as the consumer is slower than the producer and runs on another thread (a thread hop, a remote
    call per row). The checks under [Try it](#try-it) show it at the repository level; nothing here
    reproduces an `OutOfMemoryError`.
 4. **`flatMap` assumes the work stays synchronous.** `flatMap` allows up to 256 inner publishers at once,
@@ -90,7 +90,7 @@ return Flux.usingWhen(
 ```java
 // UserExportServiceImpl
 userExportRepository.findAllByTenantId(tenantId)
-        .limitRate(FLUSH_INTERVAL)                     // ask upstream for 1,000 rows at a time
+        .publishOn(userExportServiceScheduler, FLUSH_INTERVAL)  // ask upstream for 1,000 rows at a time
         .switchIfEmpty(Flux.error(new EntityNotFoundException(tenantId, "Users")))
         .map(UserDto::from)
         .index()                                       // 0-based row number, used to decide when to flush
@@ -102,8 +102,9 @@ userExportRepository.findAllByTenantId(tenantId)
   were asked for. Nothing is read ahead and nothing is queued in the source.
 - `Flux.usingWhen` ties the JDBC cleanup to the end of the stream, whether it completes, fails or is
   cancelled. `releaseResources()` closes the `ResultSet`, statement and connection and logs that it did.
-- `limitRate(1000)` asks upstream for rows in batches of 1,000, topping up as they are consumed, instead of
-  an unbounded request. This caps the rows in flight at about 1,000.
+- `publishOn(scheduler, FLUSH_INTERVAL)` uses the flush interval as its prefetch: it asks upstream for 1,000
+  rows up front and tops up once 75% of them are consumed, instead of an unbounded request. This caps the
+  rows in flight at about 1,000.
 - `concatMap` handles one row at a time, so the shared write buffer is safe. The row counter is gone: the
   flush decision comes from `index()`, which is part of each element, not from a mutable `AtomicInteger`.
 - `switchIfEmpty` turns a tenant with no users into an `EntityNotFoundException`; see
@@ -113,8 +114,8 @@ userExportRepository.findAllByTenantId(tenantId)
 
 **What it does not fix.**
 
-- `limitRate` is not the bound by itself. It limits what is *requested*, and that matters only if the
-  source honours the request; see the table below. The memory bound comes from `Flux.generate`.
+- The `publishOn` prefetch is not the bound by itself. It limits what is *requested*, and that matters only
+  if the source honours the request. The memory bound comes from `Flux.generate`.
 - The upload step. `S3DummyStorageService.uploadFile(Path)` is called with the finished temp file. Neither
   profile deletes that file, and the recommended service carries a `FIXME` that the exported email
   addresses are PII. Backpressure here covers the database-to-file stage only.
@@ -138,19 +139,16 @@ The antipattern's count is the size of the result, not what was asked for: stubb
 100,000.
 
 **A slow consumer.** A throwaway check outside the repository (not part of the tests) put each repository
-behind `publishOn(scheduler, 1)` with a consumer that takes 50 ms per row, over 100,000 stubbed rows, and
-counted after 600 ms:
+behind a consumer on another thread that takes 50 ms per row, over 100,000 stubbed rows, and counted
+after 600 ms:
 
-| Producer                          | Rows fetched | Rows consumed |
-|-----------------------------------|--------------|---------------|
-| `antipattern`                     | 100,000      | 11            |
-| `antipattern` + `limitRate(1000)` | 100,000      | 11            |
-| `recommended`                     | 12           | 11            |
-| `recommended` + `limitRate(1000)` | 1,000        | 11            |
+| Producer      | Rows fetched | Rows consumed |
+|---------------|--------------|---------------|
+| `antipattern` | 100,000      | 11            |
+| `recommended` | 12           | 11            |
 
-The antipattern had read the whole result while the consumer handled 11 rows, and `limitRate` made no
-difference because the source ignores it. The recommended repository stays one row ahead, or about 1,000
-with `limitRate(1000)`.
+The antipattern had read the whole result while the consumer handled 11 rows. The recommended repository
+stays about one row ahead.
 
 **Over HTTP.** Start either profile; the request needs the `X-Tenant-ID` header like the other endpoints (`400` without
 it):

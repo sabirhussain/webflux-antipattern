@@ -49,8 +49,8 @@ class UserExportServiceImplTest extends UserExportTestBase {
 
     @Nested
     class SuccessfulExportTests {
-        private Stubs stubs = new Stubs();
-        private Verifiers verifiers = new Verifiers();
+        private final Stubs stubs = new Stubs();
+        private final Verifiers verifiers = new Verifiers();
 
         @Test
         void shouldExportTenantUsersAsCsvAndReturnUploadedLocation() {
@@ -181,7 +181,7 @@ class UserExportServiceImplTest extends UserExportTestBase {
         }
 
         @Test
-        void shouldRunWholeExportOnUserExportServiceScheduler() {
+        void shouldRunExportOnConfiguredScheduler() {
             AtomicReference<String> repositoryThread = new AtomicReference<>();
             stubs.arrangeTemporaryFilesAndUpload();
             when(userExportRepository.findAllByTenantId(anyLong())).thenAnswer(invocation -> {
@@ -215,8 +215,8 @@ class UserExportServiceImplTest extends UserExportTestBase {
 
     @Nested
     class FailureExportTests {
-        private Stubs stubs = new Stubs();
-        private Verifiers verifiers = new Verifiers();
+        private final Stubs stubs = new Stubs();
+        private final Verifiers verifiers = new Verifiers();
 
         @Test
         void shouldFailWithTenantContextMissingWhenNoContextIsSet() {

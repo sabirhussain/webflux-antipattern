@@ -53,7 +53,7 @@ public class UserExportServiceImpl implements UserExportService {
                         .flatMap(tempFilePath -> writeUsersToCsvFile(tempFilePath, tenantId)
                                 .then(Mono.defer(() -> storageService.uploadFile(tempFilePath))))
                         .switchIfEmpty(Mono.error(new IllegalStateException("Upload returned empty")))
-                ).subscribeOn(userExportServiceScheduler);
+                );
     }
 
     private Mono<Void> writeUsersToCsvFile(Path tempFilePath, long tenantId) {
@@ -63,23 +63,28 @@ public class UserExportServiceImpl implements UserExportService {
                     ByteBuffer buffer = fileResources.buffer;
                     FileChannel channel = fileResources.channel;
 
-                    /**
-                     * Demonstrates backpressure by limiting how much demand is propagated upstream at a time.
-                     * Instead of requesting an unbounded number of elements, demand is requested in smaller batches and replenished as elements are consumed.
-                     *
-                     * This is effective only when the upstream source is backpressure-aware (for example, a custom Flux built with Flux.generate,
-                     * a reactive driver, Reactor Kafka, or another Reactive Streams compliant publisher).
-                     *
-                     * Note that limitRate() is not a substitute for proper resource management.
-                     * Memory usage is primarily controlled by the characteristics of the upstream source (streaming vs eager loading), JDBC fetch size, batching,
-                     * pagination, and buffering strategies.
-                     *
-                     * The use of limitRate() here is purely to demonstrate backpressure behavior and demand propagation.
-                     * In scenarios where you manually subscribe, similar control can be achieved by using a custom BaseSubscriber and explicitly managing demand
-                     * via request(n).
-                     */
                     return Mono.fromRunnable(() -> writeHeader(channel, buffer)).then(
-                            userExportRepository.findAllByTenantId(tenantId).limitRate(FLUSH_INTERVAL)
+                            userExportRepository.findAllByTenantId(tenantId)
+                                    /*
+                                     * Thread boundary and backpressure in one operator.
+                                     *
+                                     * Thread: the repository is outside this class's control. Today it reads the JDBC cursor on userExportServiceScheduler,
+                                     * but that could change (e.g. an async driver emitting on a Netty thread). publishOn guarantees that everything below
+                                     * (mapping, blocking file writes, finalization and the Mono.using cleanup) runs on userExportServiceScheduler, whatever thread
+                                     * the repository emits from.
+                                     *
+                                     * Backpressure: FLUSH_INTERVAL is the prefetch size. publishOn requests that many rows from upstream up front and replenishes
+                                     * once 75% have been consumed, so demand propagated to the repository stays bounded.
+                                     *
+                                     * Note: backpressure only saves memory if the source produces on demand. Here it does (Flux.generate over a streaming JDBC cursor),
+                                     * so at most ~FLUSH_INTERVAL rows are held at once. An eager source (e.g. loading the whole result into a List) would hold
+                                     * every row regardless of this prefetch. Make sure the driver's fetch size / streaming mode is configured accordingly.
+                                     *
+                                     * Alternative: when subscribing manually, a custom BaseSubscriber gives explicit control over demand. Call request(n) in
+                                     * hookOnSubscribe, then request the next batch in hookOnNext as items are processed. This is rarely needed inside a pipeline,
+                                     * where operator-managed demand (publishOn prefetch, limitRate) is simpler and less error-prone.
+                                     */
+                                    .publishOn(userExportServiceScheduler, FLUSH_INTERVAL)
                                     .switchIfEmpty(Flux.error(new EntityNotFoundException(tenantId, "Users")))
                                     .map(UserDto::from).index()
                                     .concatMap(tuple -> Mono.fromRunnable(() ->
@@ -89,7 +94,7 @@ public class UserExportServiceImpl implements UserExportService {
                                     )));
                 },
                 FileResources::close
-        );
+        ).subscribeOn(userExportServiceScheduler).then();
     }
 
     private void finalizeCsvExport(Path tempFilePath, FileChannel channel, ByteBuffer buffer) {
