@@ -1,257 +1,205 @@
-# Graph Report - webflux-antipattern (2026-12-22)
+# Graph Report - webflux-antipattern  (2027-01-02)
 
 ## Corpus Check
-
-- 56 files · ~18,935 words
+- 26 files · ~20,577 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-
-- 733 nodes · 2116 edges · 34 communities (21 shown, 13 thin omitted)
-- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 182 edges (avg confidence: 0.85)
-- Token cost: 0 input · 0 output
+- 801 nodes · 2303 edges · 46 communities (23 shown, 23 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 97 edges (avg confidence: 0.85)
+- Token cost: 82,914 input · 0 output
 
 ## Community Hubs (Navigation)
-
-- Main Source and Framework Imports
-- Test and Filter Hub
-- Export Test Helpers
-- Integration Tests (_IT)
-- Config, Annotations and Schedulers
-- Tenant Context and Stale-Thread Tests
-- Export Service and Helpers
-- Export Repository (JDBC)
-- Tenant Filters and User Service
-- Exceptions and Payment Screening
-- TenantContext Unit Tests
-- Antipatterns 1-3 and Reactor Context
-- Backpressure Concepts (Doc)
-- Export Service Doc and 404 Behaviour
-- Profiles and Context Propagation Docs
-- Payment Synchronization (Doc)
+- Test Assertion Imports
+- JDBC Repository Imports
+- Export Service Dependencies
+- Parameterized Tests and Crypto Errors
+- Integration Test Setup
+- REST Controllers and OpenAPI
+- Tenant Exceptions and Export Helper
+- Unit Test Cases
+- Profile Annotations and Hooks
+- Web Filters and Components
+- TenantContext Holder Tests
+- Exception Handlers
+- WebFlux Slice Tests
+- Message Resource Endpoints
+- Context Propagation Docs
+- SchedulerConfig Beans
+- UserServiceImpl Tests
 - application.yaml Settings
-- Profile Annotation Tests
-- Docs Index and Cross-References
+- Export Repo Tests (Antipattern)
+- Export Repo Tests (Recommended)
+- TenantServiceImpl Tests
+- User Export Service Doc
+- JDBC Backpressure Doc
+- CryptoService
+- MessageResource Controller
+- Filter Tests (Recommended)
+- Docs Index
+- Payment Synchronization Doc
+- Filter Tests (Antipattern)
+- Profiles and Package Layout
 - Tenant Header and OpenAPI
-- TenantService Tests (Recommended)
-- UserService Tests (Recommended)
-- Export Repository Tests (Antipattern)
-- Export Repository Tests (Recommended)
-- TenantService Tests (Antipattern)
-- Antipattern 4: Blocking Flux
-- Tenant Filter Tests (Antipattern)
-- Tenant Filter Tests (Recommended)
-- UserResource Unit Tests
 - Application Entry Point
-- Stray Test.java
+- Demand and Backpressure Concepts
+- Blocking Flux Antipattern
+- ThreadLocal Accessor Config
+- Reactor Hooks Config
+- Scheduler Load Test Script
 - CreateTenantRequest DTO
-- Maven pom Project
+- API Docs
+- Swagger UI
+- Thread-Local Propagation Doc
+- Thread-Local Profile
+- Maven Project
 
 ## God Nodes (most connected - your core abstractions)
-
-1. `UserExportTestBase` - 21 edges
-2. `UserExportServiceImpl` - 20 edges
-3. `S3File` - 19 edges
-4. `UserServiceImplTest` - 16 edges
-5. `User` - 15 edges
-6. `UserExportRepositoryImpl` - 15 edges
-7. `SuccessfulExportTests` - 15 edges
-8. `UserServiceImplTest` - 14 edges
-9. `UserExportServiceImpl` - 14 edges
-10. `UserServiceImpl` - 14 edges
+1. `TenantContext` - 40 edges
+2. `User` - 28 edges
+3. `UserDto` - 22 edges
+4. `UserExportServiceImpl` - 20 edges
+5. `MessageResource_IT` - 19 edges
+6. `CryptoService` - 18 edges
+7. `AntiPattern` - 17 edges
+8. `UserExportTestBase` - 17 edges
+9. `Recommended` - 17 edges
+10. `UserServiceImplTest` - 16 edges
 
 ## Surprising Connections (you probably didn't know these)
-
-- `Antipattern 4: Blocking, eager, single-use Flux` --semantically_similar_to-->
-  `CountDownLatch and AtomicReference coordination`  [INFERRED] [semantically similar]
-  README.md → docs/imperative-synchronization.md
-- `micrometer-context-propagation` --semantically_similar_to--> `Reactor Context`  [INFERRED] [semantically similar]
+- `micrometer-context-propagation` --semantically_similar_to--> `Reactor Context (tenant propagation)`  [INFERRED] [semantically similar]
   docs/context-propagation.md → README.md
-- `TenantIdentifierFilter (antipattern)` --calls--> `HeaderResolver`  [INFERRED]
+- `Blocked event loop (reactor.netty.ioWorkerCount=1 demo)` --semantically_similar_to--> `Antipattern 4: Blocking, eager, single-use Flux (Flux.fromStream)`  [INFERRED] [semantically similar]
+  docs/imperative-synchronization.md → README.md
+- `DeterministicSchedulerTestConfig` --conceptually_related_to--> `SchedulerConfig (bounded-elastic scheduler beans)`  [INFERRED]
   README.md → docs/package-layout.md
-- `README (webflux-antipattern)` --references--> `Configuring Thread Local Context Propagation (doc)`  [EXTRACTED]
-  README.md → docs/context-propagation.md
-- `micrometer-context-propagation` --conceptually_related_to-->
-  `Antipattern 1: ThreadLocal for request-scoped state`  [INFERRED]
+- `Why Reactor Context is still preferred` --rationale_for--> `Reactor Context (tenant propagation)`  [EXTRACTED]
   docs/context-propagation.md → README.md
+- `Backpressure doc` --references--> `webflux-antipattern README`  [EXTRACTED]
+  docs/backpressure.md → README.md
 
 ## Import Cycles
-
 - None detected.
 
 ## Hyperedges (group relationships)
+- **Micrometer ThreadLocal context propagation setup** — docs_context_propagation_micrometer_context_propagation, docs_context_propagation_enable_automatic_context_propagation, docs_context_propagation_context_registry, docs_context_propagation_reactor_hooks_config, docs_context_propagation_context_propagation_config [EXTRACTED 1.00]
+- **ThreadLocal tenant propagation antipatterns fixed by Reactor Context** — readme_threadlocal_request_scoped_state, readme_stale_pooled_thread_data, readme_eager_evaluation_per_subscription_state, readme_reactor_context, docs_package_layout_tenantcontextholder, docs_package_layout_tenantidentifierfilter [EXTRACTED 1.00]
+- **User export backpressure-aware pipeline** — docs_backpressure_userexportresource, docs_backpressure_userexportserviceimpl, docs_backpressure_userexportrepositoryimpl, docs_backpressure_flux_usingwhen, docs_backpressure_flux_generate, docs_backpressure_publishon_prefetch, docs_backpressure_s3dummystorageservice [EXTRACTED 1.00]
+- **Payment screening flow (PUT /payments)** — docs_imperative_synchronization_paymentresource, docs_imperative_synchronization_paymentscreeningservice, docs_imperative_synchronization_paymentservice, docs_imperative_synchronization_paymentexceptionhandler, docs_imperative_synchronization_fraudulentcardexception [EXTRACTED 1.00]
 
-- **Six WebFlux antipatterns each paired with a recommended fix** — readme_threadlocal_antipattern,
-  readme_stale_pooled_thread_antipattern, readme_eager_evaluation_antipattern, readme_blocking_eager_flux_antipattern,
-  readme_imperative_synchronization_antipattern, readme_no_backpressure_antipattern [EXTRACTED 1.00]
-- **Demand-driven export pipeline (generate, usingWhen, limitRate, concatMap)** — docs_backpressure_flux_generate,
-  docs_backpressure_flux_usingwhen, docs_backpressure_limitrate, docs_backpressure_concatmap,
-  docs_backpressure_user_export_repository_recommended [EXTRACTED 1.00]
-- **Micrometer ThreadLocal context propagation setup** — docs_context_propagation_micrometer_context_propagation,
-  docs_context_propagation_enable_automatic_context_propagation, docs_context_propagation_context_registry,
-  docs_context_propagation_reactor_hooks_config, docs_context_propagation_context_propagation_config [EXTRACTED 1.00]
+## Communities (46 total, 23 thin omitted)
 
-## Communities (34 total, 13 thin omitted)
-
-### Community 0 - "Main Source and Framework Imports"
-
-Cohesion: 0.05
-Nodes (20): PaymentRequest, PaymentResult, S3File, TenantDto, PaymentResource, PaymentResource, TenantResource,
-UserExportResource (+12 more)
-
-### Community 1 - "Test and Filter Hub"
-
+### Community 0 - "Test Assertion Imports"
 Cohesion: 0.07
-Nodes (5): UserDto, TenantContextMissingException, HeaderResolver, UserExportServiceImplTest, UserExportServiceImplTest
+Nodes (8): TenantContextHolder, TenantResourceTest, UserExportServiceImplTest, UserExportServiceImplTest, Constants, Fixtures, Stubs, UserExportTestBase
 
-### Community 2 - "Export Test Helpers"
+### Community 1 - "JDBC Repository Imports"
+Cohesion: 0.06
+Nodes (14): TenantDto, RepositoryException, Tenant, User, UserExportRepositoryImpl, UserCursor, UserExportRepositoryImpl, TenantRepository (+6 more)
 
+### Community 2 - "Export Service Dependencies"
 Cohesion: 0.10
-Nodes (9): FailureExportTests, SuccessfulExportTests, FailureExportTests, SuccessfulExportTests, Constants, Fixtures,
-Stubs, UserExportTestBase (+1 more)
+Nodes (8): DataExportException, FileSystemHelper, PaymentScreeningServiceImpl, UserExportServiceImpl, PaymentScreeningServiceImpl, FileResources, UserExportServiceImpl, S3DummyStorageService
 
-### Community 3 - "Integration Tests (_IT)"
+### Community 3 - "Parameterized Tests and Crypto Errors"
+Cohesion: 0.07
+Nodes (5): CryptoException, CryptoServiceTest, Decrypt, Encrypt, SuccessfulExportTests
 
-Cohesion: 0.08
-Nodes (11): AntipatternProfile, RecommendedProfile, UserExportResource_5xxError_IT, AntipatternProfile,
-RecommendedProfile, UserExportResource_IT, UserExportResourceTests, AntipatternProfile (+3 more)
+### Community 4 - "Integration Test Setup"
+Cohesion: 0.09
+Nodes (11): AntipatternProfile, RecommendedProfile, UserExportResource_5xxError_IT, AntipatternProfile, RecommendedProfile, UserExportResource_IT, UserExportResourceTests, AntipatternProfile (+3 more)
 
-### Community 4 - "Config, Annotations and Schedulers"
+### Community 5 - "REST Controllers and OpenAPI"
+Cohesion: 0.09
+Nodes (11): OpenAPIConfig, PaymentRequest, PaymentResult, S3File, PaymentResource, PaymentResource, UserExportResource, PaymentScreeningService (+3 more)
 
-Cohesion: 0.11
-Nodes (8): AntiPattern, Recommended, ThreadLocalPropagation, ContextPropagationConfig, OpenAPIConfig,
-ReactorHooksConfig, SchedulerConfig, DeterministicSchedulerTestConfig
+### Community 6 - "Tenant Exceptions and Export Helper"
+Cohesion: 0.10
+Nodes (9): UserDto, TenantContextMissingException, UserExportHelper, UserRepository, UserResource, UserServiceImpl, UserServiceImpl, UserService (+1 more)
 
-### Community 5 - "Tenant Context and Stale-Thread Tests"
+### Community 7 - "Unit Test Cases"
+Cohesion: 0.09
+Nodes (5): TenantContextTest, TenantContextMissingExceptionTest, FailureExportTests, SuccessfulExportTests, FailureExportTests
 
+### Community 8 - "Profile Annotations and Hooks"
 Cohesion: 0.12
-Nodes (7): TenantContext, TenantContextHolder, Tenant, User, TenantRepository, UserRepository, UserServiceImplTest
+Nodes (9): AntiPattern, Recommended, ThreadLocalPropagation, ContextPropagationConfig, ReactorHooksConfig, AntiPatternTest, Sample, RecommendedTest (+1 more)
 
-### Community 6 - "Export Service and Helpers"
-
-Cohesion: 0.14
-Nodes (7): DataExportException, FileSystemHelper, UserExportHelper, UserExportServiceImpl, FileResources,
-UserExportServiceImpl, S3DummyStorageService
-
-### Community 7 - "Export Repository (JDBC)"
-
-Cohesion: 0.14
-Nodes (5): RepositoryException, UserExportRepositoryImpl, UserCursor, UserExportRepositoryImpl, UserExportRepository
-
-### Community 8 - "Tenant Filters and User Service"
-
+### Community 9 - "Web Filters and Components"
 Cohesion: 0.19
-Nodes (3): TenantIdentifierFilter, TenantIdentifierExclusionPolicy, TenantIdentifierFilter
+Nodes (4): TenantIdentifierFilter, HeaderResolver, TenantIdentifierExclusionPolicy, TenantIdentifierFilter
 
-### Community 9 - "Exceptions and Payment Screening"
-
-Cohesion: 0.15
-Nodes (6): EntityNotFoundException, FraudulentCardException, EntityNotFoundExceptionHandler, PaymentExceptionHandler,
-SanctionedCustomerException, PaymentScreeningServiceImpl
-
-### Community 10 - "TenantContext Unit Tests"
-
-Cohesion: 0.16
-Nodes (3): TenantContextHolderTest, TenantContextTest, TenantContextMissingExceptionTest
-
-### Community 11 - "Antipatterns 1-3 and Reactor Context"
-
-Cohesion: 0.16
-Nodes (12): micrometer-context-propagation, SchedulerConfig (bounded-elastic scheduler beans), TenantContext (value
-object), TenantContextHolder (ThreadLocal holder), UserServiceImpl (recommended), Mono.deferContextual,
-TenantContextMissingException, recommended UserServiceImplTest#shouldNotLeakTenantAcrossReusedWorkerThread (+4 more)
-
-### Community 12 - "Backpressure Concepts (Doc)"
-
-Cohesion: 0.19
-Nodes (9): JDBC fetch size hint (app.jdbc.fetch-size), Slow consumer experiment (publishOn, 50 ms per row, 100,000
-rows), recommended UserExportRepositoryImplTest#shouldNotOverFetchUsers, antipattern
-UserExportRepositoryImplTest#shouldOverFetchUsers, UserCursor (releaseResources), UserExportRepositoryImpl
-(antipattern), UserExportRepositoryImpl (recommended), RepositoryException (+1 more)
-
-### Community 13 - "Export Service Doc and 404 Behaviour"
-
-Cohesion: 0.21
-Nodes (13): CSV injection protection, Tenant with no users: profile difference, EntityNotFoundException,
-EntityNotFoundExceptionHandler, FileSystemHelper, S3DummyStorageService, S3File (dto), UserExportHelper (+5 more)
-
-### Community 14 - "Profiles and Context Propagation Docs"
-
+### Community 10 - "TenantContext Holder Tests"
 Cohesion: 0.18
-Nodes (12): ContextPropagationConfig, ContextRegistry.registerThreadLocalAccessor (ThreadLocalAccessor),
-Hooks.enableAutomaticContextPropagation, ReactorHooksConfig, thread-local-propagation profile, @AntiPattern profile
-annotation, Mirrored antipattern/recommended package pairs, @Recommended profile annotation (+4 more)
+Nodes (3): TenantContext, TenantContextHolderTest, UserServiceImplTest
 
-### Community 15 - "Payment Synchronization (Doc)"
+### Community 11 - "Exception Handlers"
+Cohesion: 0.14
+Nodes (6): EntityNotFoundException, FraudulentCardException, EntityNotFoundExceptionHandler, PaymentExceptionHandler, ValidationExceptionHandler, SanctionedCustomerException
 
-Cohesion: 0.24
-Nodes (8): Blocked event loop experiment (ioWorkerCount=1), PaymentRequest (dto), PaymentResource (antipattern),
-PaymentResource (recommended), PaymentResult (dto), PaymentScreeningService (Mono<Boolean> contract),
-PaymentScreeningServiceImpl (antipattern), PaymentService
+### Community 12 - "WebFlux Slice Tests"
+Cohesion: 0.18
+Nodes (3): MessageResource_IT, MessageResource_IT, MessageResourceTestConfiguration
 
-### Community 16 - "application.yaml Settings"
+### Community 14 - "Context Propagation Docs"
+Cohesion: 0.21
+Nodes (14): micrometer-context-propagation, ContextPropagationConfig (ThreadLocalAccessor), HeaderResolver, SchedulerConfig (bounded-elastic scheduler beans), TenantContext value object, TenantContextHolder (ThreadLocal holder), TenantIdentifierFilter (antipattern/recommended), UserServiceImpl (antipattern/recommended) (+6 more)
 
+### Community 17 - "application.yaml Settings"
 Cohesion: 0.17
 Nodes (11): name, ddl-auto, mode, hibernate, default, spring, application, jpa (+3 more)
 
-### Community 17 - "Profile Annotation Tests"
+### Community 23 - "User Export Service Doc"
+Cohesion: 0.25
+Nodes (8): concatMap vs flatMap (shared non-thread-safe buffer), CSV injection protection / RFC 4180 quoting, EntityNotFoundException (tenant with no users), S3DummyStorageService, UserExportResource (POST /users/export), UserExportServiceImpl (antipattern/recommended), PaymentExceptionHandler (422 problem detail), EntityNotFoundExceptionHandler (global @RestControllerAdvice)
 
-Cohesion: 0.22
-Nodes (4): AntiPatternTest, Sample, RecommendedTest, Sample
+### Community 24 - "JDBC Backpressure Doc"
+Cohesion: 0.25
+Nodes (8): JDBC setFetchSize (app.jdbc.fetch-size), Flux.create (unbounded buffer), Flux.usingWhen JDBC resource cleanup, UserCursor.releaseResources, UserExportRepositoryImpl (antipattern/recommended), UserExportRepositoryImplTest (shouldOverFetchUsers / shouldNotOverFetchUsers), userExportServiceScheduler, RepositoryException / DataExportException
 
-### Community 18 - "Docs Index and Cross-References"
+### Community 28 - "Docs Index"
+Cohesion: 0.43
+Nodes (7): Backpressure doc, Imperative synchronization doc, Package layout doc, ReactorHooksConfig (Hooks.enableAutomaticContextPropagation), @ThreadLocalPropagation profile marker, webflux-antipattern README, Configuring Thread Local Context Propagation (docs/context-propagation.md)
 
-Cohesion: 0.31
-Nodes (10): API docs and Swagger UI, Backpressure (doc), Configuring Thread Local Context Propagation (doc), Imperative
-synchronization (doc), FraudulentCardException, PaymentExceptionHandler, PaymentScreeningServiceImpl (recommended),
-SanctionedCustomerException (+2 more)
+### Community 29 - "Payment Synchronization Doc"
+Cohesion: 0.38
+Nodes (7): Antipattern 5: CountDownLatch + AtomicReference imperative synchronization, Fail open on silence vs .timeout() fail closed, FraudulentCardException / SanctionedCustomerException, Mono.when(...).then(...) composition, PaymentResource (antipattern/recommended, PUT /payments), PaymentScreeningService (isFraudulent / isSanctioned), PaymentService (processPayment)
 
-### Community 19 - "Tenant Header and OpenAPI"
+### Community 31 - "Profiles and Package Layout"
+Cohesion: 0.33
+Nodes (6): @AntiPattern / @Recommended profile annotations, Mirrored antipattern/recommended sub-packages, DeterministicSchedulerTestConfig, integration-tests Maven profile (Failsafe, _IT classes), Spring profiles: antipattern / recommended, UserResource_IT integration test
 
-Cohesion: 0.27
-Nodes (10): OpenAPIConfig, springdoc OpenAPI document and Swagger UI, TenantHeader reusable OpenAPI parameter,
-HeaderResolver, TenantIdentifierExclusionPolicy, TenantIdentifierFilter (recommended), TenantResource, UserResource (+2
-more)
+### Community 32 - "Tenant Header and OpenAPI"
+Cohesion: 0.40
+Nodes (5): OpenAPIConfig, TenantHeader reusable OpenAPI parameter, OpenAPIConfig, TenantIdentifierExclusionPolicy, X-Tenant-ID header
 
-### Community 26 - "Antipattern 4: Blocking Flux"
+### Community 34 - "Demand and Backpressure Concepts"
+Cohesion: 0.67
+Nodes (4): Flux.generate (one row per request), Antipattern 6: Ignoring demand (no backpressure), publishOn(scheduler, FLUSH_INTERVAL) prefetch, Reactive Streams request(n) demand
 
-Cohesion: 0.29
-Nodes (6): TenantServiceImpl (recommended), Mono.fromCallable with subscribeOn, TenantServiceImpl (antipattern),
-TenantServiceImplTest#shouldCallRepositoryBeforeSubscription,
-TenantServiceImplTest#shouldFailSecondSubscriptionOnGetAllTenants, recommended
-TenantServiceImplTest#shouldNotCallRepositoryIfNotSubscribed
+### Community 35 - "Blocking Flux Antipattern"
+Cohesion: 0.67
+Nodes (4): Blocked event loop (reactor.netty.ioWorkerCount=1 demo), TenantServiceImpl (antipattern/recommended), Antipattern 4: Blocking, eager, single-use Flux (Flux.fromStream), TenantServiceImplTest
 
 ## Knowledge Gaps
-
-- **24 isolated node(s):** `com.hcltech.sample.reactive:webflux-antipattern`, `TenantServiceImpl (antipattern)`,
-  `UserServiceImplTest#shouldReturnErrorEvenWhenTenantContextIsSetOnCallingThread`,
-  `UserServiceImplTest#shouldReturnStaleTenantIdWhenPooledWorkerThreadIsReusedAcrossRequests`,
-  `UserServiceImplTest#shouldResolveTenantIdEagerlyAtCallTimeNotAtSubscriptionTime` (+19 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 89 node(s) total
-  have ≤1 connection when file, concept and rationale nodes are included.)
-- **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **26 isolated node(s):** `com.hcltech.sample.reactive:webflux-antipattern`, `micrometer-context-propagation`, `ContextPropagationConfig`, `ContextRegistry.registerThreadLocalAccessor (ThreadLocalAccessor)`, `Hooks.enableAutomaticContextPropagation` (+21 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 111 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **23 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
-
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `S3File` connect `Main Source and Framework Imports` to `Test and Filter Hub`, `Export Test Helpers`,
-  `Export Service and Helpers`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
-- **What connects `com.hcltech.sample.reactive:webflux-antipattern`, `TenantServiceImpl (antipattern)`,
-  `UserServiceImplTest#shouldReturnErrorEvenWhenTenantContextIsSetOnCallingThread` to the rest of the system?**
-  _24 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Main Source and Framework Imports` be split into smaller, more focused modules?**
-  _Cohesion score 0.052019044260271555 - nodes in this community are weakly interconnected._
-- **Why does `UserExportServiceImpl` connect `Export Service and Helpers` to `Main Source and Framework Imports`,
-  `Test and Filter Hub`, `Config, Annotations and Schedulers`, `Export Repository (JDBC)`,
-  `Tenant Filters and User Service`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
-- **Should `Test and Filter Hub` be split into smaller, more focused modules?**
-  _Cohesion score 0.06741573033707865 - nodes in this community are weakly interconnected._
-- **Why does `UserExportTestBase` connect `Export Test Helpers` to `Main Source and Framework Imports`,
-  `Test and Filter Hub`, `Config, Annotations and Schedulers`, `Export Service and Helpers`,
-  `Export Repository (JDBC)`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
-- **Should `Export Test Helpers` be split into smaller, more focused modules?**
-  _Cohesion score 0.10119047619047619 - nodes in this community are weakly interconnected._
+- **Why does `TenantContext` connect `TenantContext Holder Tests` to `Test Assertion Imports`, `REST Controllers and OpenAPI`, `Tenant Exceptions and Export Helper`, `Unit Test Cases`, `Web Filters and Components`, `UserServiceImpl Tests`, `Filter Tests (Recommended)`?**
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+- **Are the 24 inferred relationships involving `TenantContext` (e.g. with `.filter()` and `.filter()`) actually correct?**
+  _`TenantContext` has 24 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `com.hcltech.sample.reactive:webflux-antipattern`, `micrometer-context-propagation`, `ContextPropagationConfig` to the rest of the system?**
+  _26 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `Test Assertion Imports` be split into smaller, more focused modules?**
+  _Cohesion score 0.06916354556803996 - nodes in this community are weakly interconnected._
+- **Why does `User` connect `JDBC Repository Imports` to `Test Assertion Imports`, `UserServiceImpl Tests`, `TenantContext Holder Tests`, `Tenant Exceptions and Export Helper`?**
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
+- **Should `JDBC Repository Imports` be split into smaller, more focused modules?**
+  _Cohesion score 0.056338028169014086 - nodes in this community are weakly interconnected._
+- **Why does `UserExportServiceImpl` connect `Export Service Dependencies` to `Test Assertion Imports`, `Web Filters and Components`, `SchedulerConfig Beans`?**
+  _High betweenness centrality (0.022) - this node is a cross-community bridge._

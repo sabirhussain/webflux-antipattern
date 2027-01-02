@@ -16,7 +16,8 @@ public class TenantIdentifierExclusionPolicy {
             "/swagger-ui",
             "/v3/api-docs",
             "/actuator",
-            "/tenants"
+            "/tenants",
+            "/messages"
     );
 
     private final Predicate<String> isPathExcluded = path -> EXCLUDED_PATHS.stream().anyMatch(path::startsWith);

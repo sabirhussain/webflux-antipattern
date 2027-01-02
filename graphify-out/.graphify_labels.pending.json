@@ -1,0 +1,7 @@
+{
+  "2": "org.junit.jupiter.api.Test",
+  "5": "antipattern/MessageResource_IT.java",
+  "6": "antipattern/UserExportServiceImplTest.java",
+  "7": "load_test_scheduler.sh",
+  "21": "reactor.core.publisher.Flux"
+}

@@ -14,11 +14,13 @@ filters run at `@Order(Ordered.HIGHEST_PRECEDENCE)`, read the `X-Tenant-ID` head
 | `service.{antipattern,recommended}.PaymentScreeningServiceImpl` | A positive result is a `true` value that the caller has to inspect.                                        | A positive result is an error: `FraudulentCardException` or `SanctionedCustomerException`.                   |
 | `repository.{antipattern,recommended}.UserExportRepositoryImpl` | `Flux.create` pushes every row whatever the demand; see [antipattern 6](backpressure.md).                  | `Flux.usingWhen` over `Flux.generate`: one row per request, JDBC cleanup on complete, error or cancel.       |
 | `service.{antipattern,recommended}.UserExportServiceImpl`       | Reads the tenant from the `ThreadLocal`; consumes the unbounded source with `flatMap`.                     | Reads the tenant from the Reactor `Context`; `concatMap` one row at a time.                                  |
+| `resource.{antipattern,recommended}.MessageResource`            | `subscribeOn(boundedElastic)`: the encryption still runs on the event loop; see [antipattern 7](scheduler-misuse.md). | `publishOn(cpuCoreScheduler)`: the encryption runs on a parallel scheduler sized for CPU work.       |
 
 Shared classes:
 
 - `filter.policy.TenantIdentifierExclusionPolicy` - paths that skip the tenant check: `/swagger-ui`,
-  `/swagger-ui.html`, `/v3/api-docs`, `/actuator` and `/tenants` (prefix match, hard-coded for now).
+  `/swagger-ui.html`, `/v3/api-docs`, `/actuator`, `/tenants` and `/messages` (prefix match, hard-coded
+  for now).
 - `filter.HeaderResolver` - reads a request header; a missing or blank value counts as absent.
 - `ctx.TenantContext` - the tenant value object (on the recommended path, it is what is stored in the
   Reactor `Context`). `ctx.TenantContextHolder` - the `ThreadLocal` holder, used only by antipattern code.
@@ -54,7 +56,15 @@ Shared classes:
   `tenantServiceScheduler` and `userExportServiceScheduler` (`Schedulers.newBoundedElastic(10, 1_000, ...)`:
   up to 10 threads and 1,000 queued tasks), disposed with the context. They are injected, not hard-coded,
   into both `UserServiceImpl` variants, the recommended `TenantServiceImpl`, and both variants of the
-  export service and repository, so tests can substitute their own scheduler.
+  export service and repository, so tests can substitute their own scheduler. A fourth bean,
+  `cpuCoreScheduler`, is a parallel scheduler (`Schedulers.newParallel("cpu-core-worker", ...)`) with half
+  as many threads as available cores (at least one), for CPU-bound work; the recommended `MessageResource` uses it.
+- `service.CryptoService` - the deliberately CPU-heavy encryption and decryption behind `POST /messages`,
+  shared by both `MessageResource` variants (demo code, not production cryptography). `dto.CryptoRequest`
+  is its request body (`message` and `password`, both `@NotBlank`); `exception.CryptoException` wraps a
+  failure inside it and answers `500`. `exception.handler.ValidationExceptionHandler`, a global
+  `@RestControllerAdvice`, turns a failed `@Valid` check into a `422` problem detail titled
+  `Validation Error`, with the failing fields. See [Scheduler misuse](scheduler-misuse.md).
 - `config.OpenAPIConfig` - declares the `X-Tenant-ID` OpenAPI parameter; see
   [API docs and Swagger UI](api-docs.md).
 - `annotation.AntiPattern` / `annotation.Recommended` - the two profile markers; `AntiPatternTest` and

@@ -18,8 +18,13 @@ declares it once as a reusable parameter named `TenantHeader` (required, `in: he
 @Operation(parameters = {@Parameter(ref = "#/components/parameters/TenantHeader")})
 ```
 
-Add the same line to any new endpoint that needs a tenant. `/tenants` needs no header and does not
-declare it.
+Add the same line to any new endpoint that needs a tenant. `/tenants` and `/messages` need no header and
+do not declare it.
+
+`config.OpenAPIConfig` also declares `CryptoOperation`, the required `operation` query parameter of
+`POST /messages` (`encrypt` or `decrypt`, default `encrypt`). OpenAPI allows one operation per path and
+method, so the encrypt and decrypt handlers appear as one operation, and only `encryptMessage` references
+the parameter; see [Scheduler misuse](scheduler-misuse.md#try-it).
 
 Good to know: the document keeps springdoc's default title (`OpenAPI definition`, `v0`), lists only the
 `200` response (not the `400` and `404` the endpoints can return), and does not declare the header's

@@ -1,7 +1,7 @@
 # webflux-antipattern
 
 A demo repository that teaches common Spring WebFlux (Project Reactor) antipatterns, chiefly around **multi-tenant
-context propagation**, plus blocking, synchronization and backpressure. Each feature is implemented twice -
+context propagation**, plus blocking, synchronization, backpressure and scheduler choice. Each feature is implemented twice -
 once the wrong way, once the recommended way - and a Spring profile (`antipattern` or `recommended`) picks
 which one runs.
 
@@ -12,7 +12,7 @@ current tenant). Reactor's `Context` can, because it travels with the subscripti
 ## Antipatterns covered
 
 Each antipattern lives in an `antipattern` package and has a fix in the matching `recommended`
-package. Each is reproduced by a test, except part (c) of antipattern 4 and antipattern 5. The
+package. Each is reproduced by a test, except part (c) of antipattern 4 and antipatterns 5 and 7. The
 tests named below are in `src/test/.../{service,repository}/antipattern/`.
 
 1. **`ThreadLocal` for request-scoped state.** The antipattern `TenantIdentifierFilter` stores the
@@ -48,6 +48,14 @@ tests named below are in `src/test/.../{service,repository}/antipattern/`.
    follows the size of the result, not a limit you chose. The demo data is too small to hurt over HTTP; see
    [Backpressure](docs/backpressure.md).
    Test: [`UserExportRepositoryImplTest#shouldOverFetchUsers`](src/test/java/com/hcltech/sample/reactive/webflux/repository/antipattern/UserExportRepositoryImplTest.java)
+7. **Scheduler misuse for CPU-bound work.** The antipattern `resource.antipattern.MessageResource` runs a
+   deliberately expensive encryption for `POST /messages` and tries to move it off the event loop with
+   `subscribeOn(Schedulers.boundedElastic())`. `subscribeOn` moves only the subscription; the `map` still
+   runs on the thread that emits the request body, which is a Netty event-loop thread. So the CPU work blocks
+   the event loop, and other requests (here `GET /messages/ping`) slow down under load. Bounded-elastic is
+   also sized for blocking I/O, not CPU work.
+   Not covered by a test; see [Scheduler misuse](docs/scheduler-misuse.md) and
+   `scripts/load_test_scheduler.sh`.
 
 Read the test names and comments alongside the production code for the full explanation of *why*
 each antipattern is wrong - the tests double as executable documentation.
@@ -61,11 +69,14 @@ each antipattern is wrong - the tests double as executable documentation.
   nothing blocks and the first failing check aborts the request.
 - **6:** build the source with `Flux.generate(...)` (one row per `request(n)`), release the JDBC resources
   with `Flux.usingWhen(...)`, and write the rows with `concatMap(...)`.
+- **7:** move the work with `publishOn(...)` onto `cpuCoreScheduler`, a parallel scheduler that uses half
+  of the cores, leaving the rest for the event loops.
 
 The `recommended` tests show the fixes hold, for example
 `service/recommended/UserServiceImplTest#shouldNotLeakTenantAcrossReusedWorkerThread`,
-`service/recommended/TenantServiceImplTest#shouldNotCallRepositoryIfNotSubscribed` and
-`repository/recommended/UserExportRepositoryImplTest#shouldNotOverFetchUsers`.
+`service/recommended/TenantServiceImplTest#shouldNotCallRepositoryIfNotSubscribed`,
+`repository/recommended/UserExportRepositoryImplTest#shouldNotOverFetchUsers` and
+`resource/recommended/MessageResource_IT#shouldRunEncryptMessageOnCpuWorkerThread`.
 Antipatterns 1 and 2 can also be watched over real HTTP:
 see [Demonstrate antipattern command](#demonstrate-antipattern-command).
 
@@ -76,7 +87,7 @@ Pick the wiring with a profile. With none given, `application.yaml` defaults to 
 
 Requests need an `X-Tenant-ID` header holding a numeric tenant id, for example
 `curl -H 'X-Tenant-ID: 1' localhost:8080/users`. Paths in `TenantIdentifierExclusionPolicy` do not:
-`/tenants`, `/actuator/health`, `/v3/api-docs`, and Swagger UI at `/swagger-ui.html`. A missing, blank
+`/tenants`, `/messages`, `/actuator/health`, `/v3/api-docs`, and Swagger UI at `/swagger-ui.html`. A missing, blank
 or non-numeric header gets `400 Bad Request`; `GET /users/{id}` gets `404 Not Found` if the tenant has
 no such user. `POST /users/export` gets `404 Not Found` under the `recommended` profile if the tenant has
 no users; the `antipattern` profile uploads a header-only CSV and answers `201`. See
@@ -148,3 +159,5 @@ $ ./mvnw verify -Pintegration-tests
 - [Package layout](docs/package-layout.md)
 - [API docs and Swagger UI](docs/api-docs.md)
 - [Backpressure](docs/backpressure.md)
+- [Scheduler misuse](docs/scheduler-misuse.md)
+- [Installing hey](docs/hey-install.md) (for the scheduler load test)

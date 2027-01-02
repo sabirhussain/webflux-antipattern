@@ -1,5 +1,6 @@
 package com.hcltech.sample.reactive.webflux.config;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import reactor.core.scheduler.Scheduler;
@@ -15,6 +16,7 @@ import reactor.core.scheduler.Schedulers;
  * - threadNamePrefix: A prefix for the names of the threads created by this scheduler. This can help with debugging and monitoring. Default is "boundedElastic-".
  */
 @Configuration
+@Slf4j
 class SchedulerConfig {
 
     @Bean(destroyMethod = "dispose")
@@ -30,5 +32,12 @@ class SchedulerConfig {
     @Bean(destroyMethod = "dispose")
     Scheduler userExportServiceScheduler() {
         return Schedulers.newBoundedElastic(10, 1_000, "user-export-service-worker");
+    }
+
+    @Bean(destroyMethod = "dispose")
+    Scheduler cpuCoreScheduler() {
+        int cores = Math.max(1, Runtime.getRuntime().availableProcessors() / 2);
+        log.info("CPU core scheduler initialized with {} cores", cores);
+        return Schedulers.newParallel("cpu-core-worker", cores);
     }
 }
